@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Periprocedural Antithrombotic Quick Reference Guide</title>
+  <title>Hassassian–Patel Periprocedural Antithrombotic Decision Support (2026)</title>
   <style>
     :root {
-      --bg-white: #ffff;
+      --bg-page: #f1f5f9;
+      --bg-white: #ffffff;
       --bg-subtle: #f8fafc;
       --text-black: #0f172a;
-      --text-muted: #334155;
+      --text-muted: #475569;
       --border-light: #cbd5e1;
+      --border-subtle: #e2e8f0;
 
       --blue-dark: #0a2540;
       --blue-primary: #1e40af;
@@ -35,628 +37,2630 @@
       --green-primary: #059669;
       --green-soft: #ecfdf5;
       --green-border: #a7f3d0;
+
+      --radius: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Calibri", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-      background-color: var(--bg-white);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
       color: var(--text-black);
-      line-height: 1.45;
-      font-size: 13.5px;
-      padding: 24px;
-      max-width: 1320px;
+      line-height: 1.48;
+      font-size: 14px;
+      padding: 18px;
+    }
+
+    .app-shell {
+      max-width: 1420px;
       margin: 0 auto;
     }
 
-    .toolbar {
-      background-color: var(--blue-dark);
-      color: #ffff;
-      padding: 12px 18px;
-      border-radius: 8px;
-      margin-bottom: 20px;
+    /* Top Header */
+    .app-header {
+      background: linear-gradient(135deg, #0a2540 0%, #163a5f 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+      border-bottom: 4px solid var(--gold-primary);
     }
 
-    .toolbar-left {
+    .app-header-title h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+    }
+
+    .app-header-title p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .header-actions {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .search-input {
-      padding: 7px 12px;
-      border: 1px solid #94a3b8;
-      border-radius: 5px;
-      font-size: 13px;
-      width: 260px;
-      color: var(--text-black);
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 10px;
-    }
-
     .btn {
-      padding: 8px 15px;
-      border-radius: 5px;
+      padding: 8px 14px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      border: none;
-      transition: opacity 0.15s;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-word {
-      background-color: #2563eb;
-      color: #ffff;
-      border: 1px solid #60a5fa;
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.3);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+
+    .btn-gold {
+      background: var(--gold-primary);
+      color: #ffffff;
+      border-color: #fbbf24;
+    }
+    .btn-gold:hover { background: #b45309; }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e3a8a; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
     }
 
-    .btn-pdf {
-      background-color: #d97706;
-      color: #ffff;
-      border: 1px solid #fbbf24;
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(380px, 44%) 1fr;
+      gap: 18px;
+      align-items: start;
     }
 
-    .btn:hover { opacity: 0.9; }
+    .panel-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
 
-    .doc-header {
+    .card-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .card-body {
+      padding: 14px 15px;
+    }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--text-black);
+      background: #ffffff;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    .sub-group {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .med-category {
+      margin-bottom: 12px;
+    }
+    .med-category:last-child { margin-bottom: 0; }
+
+    .med-cat-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 6px;
+    }
+
+    .check-grid-single {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 6px 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+      font-size: 12.8px;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .check-item.checked {
+      background: var(--blue-soft);
+      border-color: var(--blue-primary);
+    }
+
+    .check-item.danger-checked {
+      background: var(--red-soft);
+      border-color: var(--red-primary);
+    }
+
+    .check-item input[type="checkbox"],
+    .check-item input[type="radio"] {
+      margin-top: 2px;
+      accent-color: var(--blue-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.danger-checked input {
+      accent-color: var(--red-primary);
+    }
+
+    .sub-config {
+      margin: 6px 0 8px 10px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--blue-primary);
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+    }
+
+    .sub-config.warn {
+      background: var(--gold-soft);
+      border-left-color: var(--gold-primary);
+    }
+
+    .inline-radios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .inline-radios label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .b-green  { background: var(--green-soft);  color: var(--green-dark);  border: 1px solid var(--green-border); }
+    .b-gold   { background: var(--gold-soft);   color: var(--gold-dark);   border: 1px solid var(--gold-border); }
+    .b-orange { background: var(--orange-soft); color: var(--orange-dark); border: 1px solid var(--orange-border); }
+    .b-red    { background: var(--red-soft);    color: var(--red-dark);    border: 1px solid var(--red-border); }
+    .b-blue   { background: var(--blue-soft);   color: var(--blue-dark);   border: 1px solid var(--blue-border); }
+    .b-slate  { background: #f1f5f9;            color: #334155;            border: 1px solid #cbd5e1; }
+
+    /* Output Column */
+    .output-sticky {
+      position: sticky;
+      top: 14px;
+    }
+
+    .status-banner {
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-banner.tier-1  { border-left: 6px solid var(--green-primary); }
+    .status-banner.tier-2A { border-left: 6px solid var(--gold-primary); }
+    .status-banner.tier-3A { border-left: 6px solid var(--orange-primary); }
+    .status-banner.tier-3B { border-left: 6px solid var(--red-primary); }
+
+    .tier-flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tier-arrow {
+      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .hard-stop-banner {
+      background: #fef2f2;
+      border: 2px solid var(--red-primary);
+      border-left: 8px solid var(--red-dark);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hard-stop-banner h3 {
+      color: var(--red-dark);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hard-stop-banner ul {
+      padding-left: 18px;
+      color: #7f1d1d;
+      font-size: 13px;
+    }
+
+    .hard-stop-banner li { margin-bottom: 4px; }
+
+    .caution-banner {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 6px solid var(--gold-primary);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    .info-banner {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-left: 6px solid var(--blue-primary);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--blue-dark);
+    }
+
+    /* Medication Action Cards */
+    .med-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .med-card {
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .med-card.act-hold   { border-left: 5px solid var(--red-primary); }
+    .med-card.act-cont   { border-left: 5px solid var(--green-primary); }
+    .med-card.act-cond   { border-left: 5px solid var(--gold-primary); }
+    .med-card.act-defer  { border-left: 5px solid #7f1d1d; background: #fff5f5; }
+
+    .med-card-top {
+      padding: 9px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+    }
+
+    .med-card-name {
+      font-weight: 800;
+      font-size: 13.8px;
+      color: var(--blue-dark);
+    }
+
+    .med-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+
+    .med-metric-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .med-metric-val {
+      font-weight: 700;
+      color: var(--text-black);
+    }
+
+    .med-card-note {
+      padding: 0 13px 10px 13px;
+      font-size: 12.4px;
+      color: var(--text-muted);
+    }
+
+    .checklist-ul {
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    .checklist-ul li { margin-bottom: 5px; }
+
+    /* Copyable Note Box */
+    .note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-family: "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
+      font-size: 12.2px;
+      white-space: pre-wrap;
+      color: #1e293b;
+      max-height: 280px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    .copy-toast {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .copy-toast.show { opacity: 1; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Collapsible Full Reference Drawer */
+    .ref-drawer {
+      margin-top: 22px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .ref-drawer summary {
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 13px 18px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 6px solid var(--gold-primary);
+    }
+
+    .ref-drawer summary::-webkit-details-marker { display: none; }
+
+    .ref-drawer-content {
+      padding: 18px 20px;
+    }
+
+    /* Scoped Styles for Embedded Original Reference HTML */
+    .ref-scope {
+      font-family: "Calibri", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: var(--text-black);
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+    .ref-scope .ref-toolbar {
+      background-color: var(--blue-dark);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ref-scope .ref-search-input {
+      padding: 6px 11px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 13px;
+      width: 280px;
+      max-width: 100%;
+      color: var(--text-black);
+    }
+    .ref-scope .doc-header {
       border-bottom: 3px solid var(--blue-dark);
       padding-bottom: 10px;
       margin-bottom: 16px;
     }
-
-    .doc-header h1 {
-      font-size: 22px;
+    .ref-scope .doc-header h1 {
+      font-size: 20px;
       color: var(--blue-dark);
       font-weight: 800;
       margin-bottom: 3px;
     }
-
-    .doc-header p {
+    .ref-scope .doc-header p {
       font-size: 13px;
       color: var(--text-muted);
       font-weight: 600;
     }
-
-    .section-title {
+    .ref-scope .section-title {
       background-color: var(--blue-dark);
-      color: #ffff;
+      color: #ffffff;
       padding: 8px 14px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      margin: 20px 0 10px 0;
+      margin: 18px 0 10px 0;
       border-left: 6px solid var(--gold-primary);
     }
-
-    table {
+    .ref-scope table {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 16px;
-      background-color: #ffff;
+      background-color: #ffffff;
     }
-
-    th {
+    .ref-scope th {
       background-color: #f1f5f9;
       color: var(--blue-dark);
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       text-transform: uppercase;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid var(--border-light);
       text-align: left;
     }
-
-    td {
-      padding: 9px 11px;
+    .ref-scope td {
+      padding: 8px 10px;
       border: 1px solid var(--border-light);
       vertical-align: top;
-      font-size: 13px;
+      font-size: 12.8px;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 3px;
-      font-weight: 700;
-      font-size: 11.5px;
-      text-transform: uppercase;
-    }
-
-    .b-green { background-color: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
-    .b-gold  { background-color: var(--gold-soft);  color: var(--gold-dark);  border: 1px solid var(--gold-border); }
-    .b-orange{ background-color: var(--orange-soft);color: var(--orange-dark);border: 1px solid var(--orange-border); }
-    .b-red   { background-color: var(--red-soft);   color: var(--red-dark);   border: 1px solid var(--red-border); }
-
-    .c-green { color: var(--green-dark); font-weight: 700; }
-    .c-red   { color: var(--red-dark);   font-weight: 700; }
-    .c-blue  { color: var(--blue-dark);  font-weight: 700; }
-    .c-gold  { color: var(--gold-dark);  font-weight: 700; }
-
-    .box-gold {
+    .ref-scope .c-green { color: var(--green-dark); font-weight: 700; }
+    .ref-scope .c-red   { color: var(--red-dark);   font-weight: 700; }
+    .ref-scope .c-blue  { color: var(--blue-dark);  font-weight: 700; }
+    .ref-scope .c-gold  { color: var(--gold-dark);  font-weight: 700; }
+    .ref-scope .box-gold {
       background-color: var(--gold-soft);
       border: 1px solid var(--gold-border);
       border-left: 5px solid var(--gold-primary);
-      padding: 12px 15px;
-      margin-bottom: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
     }
-
-    .box-blue {
+    .ref-scope .box-blue {
       background-color: var(--blue-soft);
       border: 1px solid var(--blue-border);
       border-left: 5px solid var(--blue-primary);
       padding: 10px 14px;
       margin-bottom: 12px;
     }
-
-    .box-red {
+    .ref-scope .box-red {
       background-color: var(--red-soft);
       border: 1px solid var(--red-border);
       border-left: 5px solid var(--red-primary);
-      padding: 12px 15px;
+      padding: 11px 14px;
       margin-bottom: 12px;
     }
+    .ref-scope ul { padding-left: 18px; margin-top: 4px; }
+    .ref-scope li { margin-bottom: 4px; }
+    .ref-scope mark.hl { background-color: #ffff00; color: inherit; padding: 0; }
 
-    ul { padding-left: 18px; margin-top: 4px; }
-    li { margin-bottom: 4px; }
-
-    /* Search highlight */
-    mark.hl {
-      background-color: #ffff00;
-      color: inherit;
-      padding: 0;
+    .disclaimer-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 10px;
     }
 
-    /* Mobile layout (screen only; does not affect print or desktop) */
-    @media screen and (max-width: 768px) {
-      body { padding: 10px; font-size: 14px; }
+    @media screen and (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .output-sticky { position: static; }
+    }
 
-      .toolbar { padding: 10px 12px; margin-bottom: 14px; }
-      .toolbar-left { width: 100%; gap: 8px; }
-      .search-input { width: 100%; font-size: 16px; padding: 9px 12px; }
-      .btn-group { width: 100%; }
-      .btn { flex: 1; padding: 10px 6px; font-size: 12.5px; }
+    @media screen and (max-width: 640px) {
+      body { padding: 10px; }
+      .app-header { padding: 14px; }
+      .app-header-title h1 { font-size: 17px; }
+      .check-grid { grid-template-columns: 1fr; }
+      .med-card-grid { grid-template-columns: 1fr; }
+      .two-col-inputs { grid-template-columns: 1fr; }
 
-      .doc-header h1 { font-size: 18px; }
-      .doc-header p { font-size: 12px; }
-      .section-title { font-size: 14px; padding: 8px 10px; }
-
-      table, tbody, tr, td { display: block; width: 100%; }
-      thead { display: none; }
-      table { background-color: transparent; }
-
-      tr {
+      .ref-scope table, .ref-scope tbody, .ref-scope tr, .ref-scope td { display: block; width: 100%; }
+      .ref-scope thead { display: none; }
+      .ref-scope tr {
         border: 1px solid var(--border-light);
         border-radius: 6px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         overflow: hidden;
-        background-color: #ffff;
       }
-
-      td {
+      .ref-scope td {
         border: none;
         border-bottom: 1px solid #e2e8f0;
-        padding: 9px 11px;
-        font-size: 13.5px;
-        overflow-wrap: anywhere;
       }
-      td:last-child { border-bottom: none; }
-
-      td::before {
+      .ref-scope td:last-child { border-bottom: none; }
+      .ref-scope td::before {
         content: attr(data-label);
         display: block;
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
         color: var(--text-muted);
-        margin-bottom: 3px;
+        margin-bottom: 2px;
       }
-      td:first-child::before { display: none; }
-      td:first-child { background-color: var(--bg-subtle); }
-
-      .box-gold, .box-blue, .box-red { padding: 10px 11px; }
-    }
-
-    @media print {
-      .toolbar { display: none !important; }
-      body { padding: 0; font-size: 10.5px; }
-      td, th { padding: 5px 7px; font-size: 10.5px; }
-      .section-title, th, .badge, .box-gold, .box-blue, .box-red {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .ref-scope td:first-child::before { display: none; }
+      .ref-scope td:first-child { background: var(--bg-subtle); }
     }
   </style>
 </head>
-<body contenteditable="true">
+<body>
+  <div class="app-shell">
 
-  <!-- INTERACTIVE EXPORT TOOLBAR (Hidden on Print/PDF) -->
-  <div class="toolbar">
-    <div class="toolbar-left">
-      <strong style="font-size: 14px;">Clinical Quick Reference Exporter</strong>
-      <input type="text" id="searchBox" class="search-input" placeholder="Quick filter (e.g., Eliquis, TFESI, Plavix)..." onkeyup="filterTables()">
-    </div>
-    <div class="btn-group">
-      <button class="btn btn-word" onclick="exportToWord()">📄 Download Word (.doc)</button>
-      <button class="btn btn-pdf" onclick="window.print()">🖨️ Export / Save as PDF</button>
-    </div>
-  </div>
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="app-header-title">
+        <h1>Periprocedural Antithrombotic Decision Support</h1>
+        <p class="">Hassassian–Patel Anticoagulation Protocol • ASIPP 2024 • ASRA 2018/2025 • IPSIS 2022–2024 • AHA/ACC 2024 • CHEST 2022 • PAUSE &amp; BRIDGE</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-gold" onclick="toggleReferenceDrawer()">📖 Toggle Full Protocol Reference</button>
+        <button type="button" class="btn btn-outline-light" onclick="resetAll()">↺ Reset Case</button>
+      </div>
+    </header>
 
-  <!-- EXPORTABLE DOCUMENT CONTENT -->
-  <div id="exportContent">
-    <div class="doc-header">
-      <h1>Periprocedural Antithrombotic Protocol for Interventional Pain</h1>
-      <p style="margin-bottom: 5px; font-size: 14px;"><em class="">Clinical Synthesis &amp; Protocol Design: Ketan Patel, MD &amp; Sassan Hassassian, MD</em></p>
-      <p style="margin-bottom: 5px;" class="">Evidence Synthesis: ASIPP (2024) • ASRA Pain (2018) • ASRA Regional (2025) • IPSIS FactFinders (2021–2024) • PAUSE (2019) &amp; BRIDGE (2015)</p>
-      <p style="font-size: 12.5px; font-weight: normal; color: var(--text-muted);">This is practical, evidence-informed guidance designed to help physicians make safer periprocedural decisions for individual patients. <strong>Methodology Note:</strong> This protocol pairs ASIPP (2024) anatomical risk stratification with ASRA (2018/2025) 5-half-life pharmacokinetic hold intervals whenever medication interruption is required; intentional protocol-specific safety upgrades are noted inline.</p>
-    </div>
+    <!-- MAIN TWO-COLUMN WORKSPACE -->
+    <main class="workspace">
 
-    <!-- SECTION 1 -->
-    <div class="section-title">1. Procedure Risk Stratification &amp; Clinical Management Pathways</div>
+      <!-- LEFT COLUMN: INPUTS -->
+      <section aria-label="Clinical Inputs">
 
-    <table id="table1">
-      <thead>
-        <tr>
-          <th style="width: 19%;">Risk Tier</th>
-          <th style="width: 43%;">Included Interventional Procedures</th>
-          <th style="width: 38%;">Antithrombotic Management Strategy</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="Risk Tier" style="border-left: 5px solid #059669;">
-            <span class="badge b-green">TIER 1: Low Risk</span><br>
-            <span class="c-blue">Extraspinal, Superficial &amp; Posterior Spine</span><br>
-            <small>Concordant: ASIPP 2024 &amp; ASRA 2018</small>
-          </td>
-          <td data-label="Included Interventional Procedures">
+        <!-- CARD 1: PROCEDURE -->
+        <div class="panel-card">
+          <div class="card-header">
+            <h2><span class="card-step">1</span>Procedure &amp; Technical Parameters</h2>
+            <span id="procTierBadge" class="badge b-green">Baseline Tier 1</span>
+          </div>
+          <div class="card-body">
+            <label class="field-label" for="procSearch">Filter Procedures (optional)</label>
+            <input type="text" id="procSearch" placeholder="Type to filter (e.g., TFESI, cervical, SCS, facet, knee)..." oninput="filterProcedureDropdown()" style="margin-bottom: 8px;">
+
+            <label class="field-label" for="procedureSelect">Target Interventional Procedure</label>
+            <select id="procedureSelect" onchange="onProcedureChange()"><optgroup label="TIER 1: Low Risk"><option value="t1_tl_facet">Thoracic / Lumbar Facet IA, MBB, or RFA</option><option value="t1_sij">Sacroiliac Joint (SIJ) IA, Sacral Lateral Branch Block, or RFA</option><option value="t1_msk">Peripheral MSK: Large/Small Joints, Bursa, Tendons, Trigger Points (incl. Piriformis)</option><option value="t1_pnb">Peripheral Nerve Blocks (Occipital, Genicular, Suprascapular, Trigeminal Branches)</option><option value="t1_ext_pns">Extremity PNS Trial / Implant / Removal</option><option value="t1_pump_refill">Intrathecal Pump Refill</option><option value="t1_pocket_rev">Pocket-Only IPG / Pump Revision or Generator Replacement</option><option value="t1_ganglion_impar">Ganglion Impar Block</option><option value="t1_spg_topical">Transnasal (Topical) SPG Block</option></optgroup><optgroup label="TIER 2: Conditional (Physician Discretion)"><option value="t2_lumbar_tfesi">Lumbar Transforaminal ESI (TFESI) at L3, L4, L5, or S1</option><option value="t2_cerv_facet">Cervical Facet IA or Cervical MBB (Fine-Gauge 22G–25G)</option><option value="t2_lumbar_pns_temp">Lumbar Medial Branch PNS — Percutaneous Temporary Trial Leads (e.g., SPRINT)</option></optgroup><optgroup label="TIER 3A: Intermediate Risk"><option value="t3a_caudal">Caudal ESI or Catheter-Based Caudal Adhesiolysis</option><option value="t3a_l5s1_ilesi">L5–S1 Interlaminar ESI (or L5–S1 Epidural Blood Patch)</option><option value="t3a_rostral_tfesi">Upper Lumbar (L1–L2), Thoracic, or Cervical TFESI</option><option value="t3a_cerv_rfa">Cervical Medial Branch RFA</option><option value="t3a_lumbar_pns_perm">Lumbar Medial Branch PNS Permanent Implant (e.g., ReActiv8)</option></optgroup><optgroup label="TIER 3B: High Risk"><option value="t3b_rostral_ilesi">Rostral Interlaminar ESI: Lumbar L4–5 &amp; Rostral, Thoracic, or Cervical ILESI (or EBP)</option><option value="t3b_sympathetic">Sympathetic &amp; Deep Plexus Blocks (Stellate, Thoracic, Splanchnic, Celiac, Lumbar Symp, Hypogastric, Lumbar Plexus)</option><option value="t3b_cranial">Deep Cranial Blocks (Trigeminal/Gasserian Ganglion, Needle-Approach SPG, Cranial Nerve Stim)</option><option value="t3b_intradiscal">Intradiscal Procedures or Interlaminar / Transforaminal Percutaneous Adhesiolysis</option><option value="t3b_scs_trial">SCS / DRG Percutaneous Trial (Placement)</option><option value="t3b_scs_trial_removal">SCS / DRG Trial Lead Removal Only</option><option value="t3b_scs_implant">SCS / DRG Permanent Implant, Permanent Lead Revision, or Permanent Lead Removal</option><option value="t3b_it_pump">Intrathecal Pump Implant / Catheter Revision</option><option value="t3b_spine_surg">Minimally Invasive Spine Interventions (MILD, Intracept, Vertebral Augmentation, Fusion, Interspinous Spacer)</option><option value="t3b_cerv_thor_pns">Cervical / Thoracic PNS Implant or Trial</option></optgroup></select>
+
+            <!-- Dynamic Technical Modifiers -->
+            <div id="techModifiersArea" class="sub-group" style="display:none;">
+              <div id="tier2LumbarTfesiControls" style="display:none; margin-bottom: 8px;">
+                <label class="field-label">Lumbar TFESI (L3–S1) Needle Gauge &amp; Anatomy</label>
+                <div class="check-grid-single">
+                  <label class="check-item" id="lbl_needle22">
+                    <input type="checkbox" id="chk_needle22" onchange="evaluateCase()">
+                    <span><strong>Needle Gauge ≥ 22G (larger bore)</strong> — upgrades Tier 2 to Tier 3A hold</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="tier2StenosisControl" style="display:none; margin-bottom: 8px;">
+                <div class="check-grid-single">
+                  <label class="check-item" id="lbl_stenosis">
+                    <input type="checkbox" id="chk_stenosis" onchange="evaluateCase()">
+                    <span><strong>Severe central or foraminal stenosis</strong> at target level — upgrades Tier 2 to Tier 3A hold</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="tier2OverrideControl" style="display:none; margin-top: 8px;">
+                <label class="field-label">Tier 2 Physician Discretion Override (Optional)</label>
+                <div class="inline-radios">
+                  <label><input type="radio" name="tier2Override" value="auto" checked="" onchange="evaluateCase()"> Automatic (Protocol Default)</label>
+                  <label><input type="radio" name="tier2Override" value="forceA" onchange="evaluateCase()"> Force Pathway A (Continue)</label>
+                  <label><input type="radio" name="tier2Override" value="forceB" onchange="evaluateCase()"> Force Pathway B (Tier 3A Hold)</label>
+                </div>
+                <input type="text" id="overrideReason" placeholder="Document clinical rationale if overriding..." oninput="evaluateCase()" style="margin-top:6px; display:none;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: MEDICATIONS & SUPPLEMENTS -->
+        <div class="panel-card">
+          <div class="card-header">
+            <h2><span class="card-step">2</span>Antithrombotics, NSAIDs &amp; Supplements</h2>
+            <span id="medCountBadge" class="badge b-slate">0 Selected</span>
+          </div>
+          <div class="card-body">
+
+            <!-- Antiplatelets -->
+            <div class="med-category">
+              <div class="med-cat-title">Antiplatelets</div>
+              <div class="check-grid">
+                <label class="check-item" id="lbl_med_asa"><input type="checkbox" id="med_asa" onchange="toggleSubConfig('asa'); evaluateCase();"><span><strong>Aspirin (ASA)</strong></span></label>
+                <label class="check-item" id="lbl_med_clopidogrel"><input type="checkbox" id="med_clopidogrel" onchange="evaluateCase()"><span><strong>Clopidogrel</strong> (Plavix)</span></label>
+                <label class="check-item" id="lbl_med_prasugrel"><input type="checkbox" id="med_prasugrel" onchange="evaluateCase()"><span><strong>Prasugrel</strong> (Effient)</span></label>
+                <label class="check-item" id="lbl_med_ticagrelor"><input type="checkbox" id="med_ticagrelor" onchange="evaluateCase()"><span><strong>Ticagrelor</strong> (Brilinta)</span></label>
+                <label class="check-item" id="lbl_med_cilostazol"><input type="checkbox" id="med_cilostazol" onchange="evaluateCase()"><span><strong>Cilostazol</strong> (Pletal)</span></label>
+                <label class="check-item" id="lbl_med_dipyridamole"><input type="checkbox" id="med_dipyridamole" onchange="toggleSubConfig('dipyridamole'); evaluateCase();"><span><strong>Dipyridamole / Aggrenox</strong></span></label>
+              </div>
+              <div id="sub_asa" class="sub-config" style="display:none;">
+                <strong>Aspirin Indication:</strong>
+                <div class="inline-radios">
+                  <label><input type="radio" name="asaInd" value="secondary" checked="" onchange="evaluateCase()"> Secondary Prev (CAD, MI/PCI/CABG, CVA/TIA, PAD, Carotid)</label>
+                  <label><input type="radio" name="asaInd" value="primary" onchange="evaluateCase()"> Primary Prevention</label>
+                </div>
+              </div>
+              <div id="sub_dipyridamole" class="sub-config" style="display:none;">
+                <strong>Formulation:</strong>
+                <div class="inline-radios">
+                  <label><input type="radio" name="dipyrType" value="aggrenox" checked="" onchange="evaluateCase()"> Aggrenox (ASA/Dipyridamole ER post-CVA)</label>
+                  <label><input type="radio" name="dipyrType" value="dipyr" onchange="evaluateCase()"> Dipyridamole alone (Persantine)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Oral Anticoagulants -->
+            <div class="med-category">
+              <div class="med-cat-title">Oral Anticoagulants (DOACs &amp; Warfarin)</div>
+              <div class="check-grid">
+                <label class="check-item" id="lbl_med_apixaban"><input type="checkbox" id="med_apixaban" onchange="toggleSubConfig('apixaban'); evaluateCase();"><span><strong>Apixaban</strong> (Eliquis)</span></label>
+                <label class="check-item" id="lbl_med_rivaroxaban"><input type="checkbox" id="med_rivaroxaban" onchange="toggleSubConfig('rivaroxaban'); evaluateCase();"><span><strong>Rivaroxaban</strong> (Xarelto)</span></label>
+                <label class="check-item" id="lbl_med_edoxaban"><input type="checkbox" id="med_edoxaban" onchange="evaluateCase()"><span><strong>Edoxaban</strong> (Savaysa)</span></label>
+                <label class="check-item" id="lbl_med_dabigatran"><input type="checkbox" id="med_dabigatran" onchange="toggleSubConfig('dabigatran'); evaluateCase();"><span><strong>Dabigatran</strong> (Pradaxa)</span></label>
+                <label class="check-item" id="lbl_med_warfarin"><input type="checkbox" id="med_warfarin" onchange="evaluateCase()"><span><strong>Warfarin</strong> (Coumadin)</span></label>
+              </div>
+              <div id="sub_apixaban" class="sub-config" style="display:none;">
+                <strong>Apixaban Regimen:</strong>
+                <div class="inline-radios">
+                  <label><input type="radio" name="apixDose" value="tx" checked="" onchange="evaluateCase()"> Treatment / AF (incl. reduced AF dose)</label>
+                  <label><input type="radio" name="apixDose" value="vte_proph" onchange="evaluateCase()"> Labeled VTE Prophylaxis (2.5 mg BID)</label>
+                </div>
+              </div>
+              <div id="sub_rivaroxaban" class="sub-config" style="display:none;">
+                <strong>Rivaroxaban Regimen:</strong>
+                <div class="inline-radios">
+                  <label><input type="radio" name="rivaDose" value="tx" checked="" onchange="evaluateCase()"> Treatment / AF (incl. reduced AF dose)</label>
+                  <label><input type="radio" name="rivaDose" value="vte_proph" onchange="evaluateCase()"> Labeled VTE Prophylaxis (10 mg QD)</label>
+                </div>
+              </div>
+              <div id="sub_dabigatran" class="sub-config" style="display:none;">
+                <strong>Dabigatran Regimen:</strong>
+                <div class="inline-radios">
+                  <label><input type="radio" name="dabiDose" value="tx" checked="" onchange="evaluateCase()"> Treatment / AF (BID)</label>
+                  <label><input type="radio" name="dabiDose" value="vte_proph" onchange="evaluateCase()"> Labeled VTE Prophylaxis (220 mg QD)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Parenterals & Heparinoids -->
+            <div class="med-category">
+              <div class="med-cat-title">Heparins &amp; Heparinoids</div>
+              <div class="check-grid">
+                <label class="check-item" id="lbl_med_lmwh"><input type="checkbox" id="med_lmwh" onchange="toggleSubConfig('lmwh'); evaluateCase();"><span><strong>LMWH</strong> (Enoxaparin / Lovenox)</span></label>
+                <label class="check-item" id="lbl_med_ufh"><input type="checkbox" id="med_ufh" onchange="toggleSubConfig('ufh'); evaluateCase();"><span><strong>Unfractionated Heparin</strong> (UFH)</span></label>
+                <label class="check-item" id="lbl_med_elmiron"><input type="checkbox" id="med_elmiron" onchange="evaluateCase()"><span><strong>Pentosan</strong> (Elmiron)</span></label>
+              </div>
+              <div id="sub_lmwh" class="sub-config" style="display:none;">
+                <strong>LMWH Dosing:</strong>
+                <div class="inline-radios">
+                  <label><input type="radio" name="lmwhDose" value="proph" checked="" onchange="evaluateCase()"> Prophylactic (40 mg QD or 30 mg BID)</label>
+                  <label><input type="radio" name="lmwhDose" value="tx" onchange="evaluateCase()"> Therapeutic (1 mg/kg BID or 1.5 mg/kg QD)</label>
+                </div>
+              </div>
+              <div id="sub_ufh" class="sub-config" style="display:none;">
+                <strong>UFH Route &amp; Dose:</strong>
+                <select id="ufhRegimen" onchange="evaluateCase()" style="margin-top:4px;">
+                  <option value="iv">IV Infusion</option>
+                  <option value="sc_low">SC ≤ 5,000 U BID/TID</option>
+                  <option value="sc_mid">SC 7,500–10,000 U BID (≤ 20,000 U/day)</option>
+                  <option value="sc_high">SC &gt; 10,000 U/dose or &gt; 20,000 U/day</option>
+                </select>
+                <label style="display:flex; align-items:center; gap:6px; margin-top:6px; font-weight:600; cursor:pointer;">
+                  <input type="checkbox" id="ufhOver4Days" onchange="evaluateCase()"> Patient on UFH &gt; 4 days (HIT screening)
+                </label>
+              </div>
+            </div>
+
+            <!-- NSAIDs, Psych & Supplements -->
+            <div class="med-category">
+              <div class="med-cat-title">NSAIDs, SSRIs/SNRIs &amp; Supplements</div>
+              <div class="check-grid">
+                <label class="check-item" id="lbl_med_cox2"><input type="checkbox" id="med_cox2" onchange="evaluateCase()"><span><strong>COX-2 Inhibitor</strong> (Celecoxib, Meloxicam ≤ 7.5mg)</span></label>
+                <label class="check-item" id="lbl_med_nsaid"><input type="checkbox" id="med_nsaid" onchange="toggleSubConfig('nsaid'); evaluateCase();"><span><strong>Non-Selective NSAID</strong></span></label>
+                <label class="check-item" id="lbl_med_ssri"><input type="checkbox" id="med_ssri" onchange="evaluateCase()"><span><strong>SSRI / SNRI</strong> (Fluoxetine, Duloxetine, etc.)</span></label>
+                <label class="check-item" id="lbl_med_supplements"><input type="checkbox" id="med_supplements" onchange="evaluateCase()"><span><strong>Supplements</strong> (Fish Oil, Vit E &gt; 400 IU, Garlic, Ginkgo)</span></label>
+                <label class="check-item" id="lbl_med_cannabis"><input type="checkbox" id="med_cannabis" onchange="evaluateCase()"><span><strong>Cannabis</strong> (THC / CBD)</span></label>
+              </div>
+              <div id="sub_nsaid" class="sub-config" style="display:none;">
+                <strong>Select Non-Selective NSAID (5-Half-Life Tier 3B Hold):</strong>
+                <select id="nsaidAgent" onchange="evaluateCase()" style="margin-top:4px;">
+                  <option value="1">Ibuprofen, Diclofenac, Ketorolac (1-day hold in Tier 3B)</option>
+                  <option value="2">Indomethacin, Etodolac (2-day hold in Tier 3B)</option>
+                  <option value="4">Naproxen, Meloxicam 15 mg (4-day hold in Tier 3B)</option>
+                  <option value="6">Nabumetone (6-day hold in Tier 3B)</option>
+                  <option value="10">Piroxicam, Oxaprozin (10-day hold in Tier 3B)</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CARD 3: ABSOLUTE THROMBOTIC WINDOWS -->
+        <div class="panel-card">
+          <div class="card-header">
+            <h2><span class="card-step">3</span>Absolute "Do Not Hold" Thrombotic Windows</h2>
+            <span id="hardStopBadge" class="badge b-green">None Active</span>
+          </div>
+          <div class="card-body">
+            <div class="check-grid-single">
+              <label class="check-item" id="lbl_hs_des">
+                <input type="checkbox" id="hs_des" onchange="evaluateCase()">
+                <span><strong>Drug-Eluting Stent (DES):</strong> &lt; 6 mo (elective) or &lt; 12 mo (ACS, left main, or complex anatomy)</span>
+              </label>
+              <label class="check-item" id="lbl_hs_bms">
+                <input type="checkbox" id="hs_bms" onchange="evaluateCase()">
+                <span><strong>Bare-Metal Stent (BMS):</strong> &lt; 30 days</span>
+              </label>
+              <label class="check-item" id="lbl_hs_acs">
+                <input type="checkbox" id="hs_acs" onchange="evaluateCase()">
+                <span><strong>ACS without stent (&lt; 3 months)</strong> or balloon angioplasty (&lt; 14 days)</span>
+              </label>
+              <label class="check-item" id="lbl_hs_stent_thromb">
+                <input type="checkbox" id="hs_stent_thromb" onchange="evaluateCase()">
+                <span><strong>History of Prior Stent Thrombosis</strong> (no P2Y12 interruption without written Cardiology agreement)</span>
+              </label>
+              <label class="check-item" id="lbl_hs_vte_stroke">
+                <input type="checkbox" id="hs_vte_stroke" onchange="evaluateCase()">
+                <span><strong>VTE or Stroke / TIA within 3 months</strong></span>
+              </label>
+              <label class="check-item" id="lbl_hs_mech_valve">
+                <input type="checkbox" id="hs_mech_valve" onchange="evaluateCase()">
+                <span><strong>Mechanical Heart Valve, LVAD, or Thromboembolism during a Prior Interruption</strong></span>
+              </label>
+              <label class="check-item" id="lbl_hs_bridge">
+                <input type="checkbox" id="hs_bridge" onchange="evaluateCase()">
+                <span><strong>Treating Specialist Mandates Heparin Bridging</strong> for Warfarin hold</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: COEXISTING CONDITIONS & LABS -->
+        <div class="panel-card">
+          <div class="card-header">
+            <h2><span class="card-step">4</span>Coexisting Conditions, Labs &amp; Risk Profile</h2>
+            <span id="cofactorBadge" class="badge b-slate">Standard</span>
+          </div>
+          <div class="card-body">
+            <label class="field-label" for="renalSelect">Renal Function (CrCl)</label>
+            <select id="renalSelect" onchange="evaluateCase()">
+              <option value="gte50">CrCl ≥ 50 mL/min (Normal / Mild Impairment)</option>
+              <option value="30to49">CrCl 30–49 mL/min (Moderate Impairment)</option>
+              <option value="lt30">CrCl &lt; 30 mL/min (Severe Impairment / Non-Dialysis)</option>
+              <option value="esrd">ESRD / Dialysis (CrCl &lt; 15 mL/min — Tier-Upgrading Co-Factor)</option>
+            </select>
+
+            <div class="sub-group">
+              <label class="field-label">Bleeding Co-Factors &amp; Patient Modifiers</label>
+              <div class="check-grid-single">
+                <label class="check-item" id="lbl_cf_plt">
+                  <input type="checkbox" id="cf_plt" onchange="evaluateCase()">
+                  <span><strong>Thrombocytopenia (Platelets &lt; 100 × 10<sup>9</sup>/L)</strong> — upgrades risk by 1 tier</span>
+                </label>
+                <label class="check-item" id="lbl_cf_liver">
+                  <input type="checkbox" id="cf_liver" onchange="evaluateCase()">
+                  <span><strong>Advanced Cirrhosis / Coagulopathy</strong> — upgrades risk by 1 tier</span>
+                </label>
+                <label class="check-item" id="lbl_cf_wt">
+                  <input type="checkbox" id="cf_wt" onchange="evaluateCase()">
+                  <span><strong>Body Weight ≤ 60 kg</strong> (disqualifies low-dose VTE prophylaxis DOAC shortened holds)</span>
+                </label>
+                <label class="check-item" id="lbl_cf_age">
+                  <input type="checkbox" id="cf_age" onchange="evaluateCase()">
+                  <span><strong>Advanced Age (e.g., ≥ 75 yrs)</strong> — recorded in note; does NOT mandate tier upgrade alone</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sub-group">
+              <label class="field-label">Optional Lab Values (Auto-Checks Protocol Thresholds)</label>
+              <div class="two-col-inputs">
+                <div>
+                  <label class="field-label" for="labInr" style="font-weight:600; font-size:12px;">Latest / Day-of INR</label>
+                  <input type="number" id="labInr" step="0.1" min="0.5" max="15" placeholder="e.g., 1.1 or 2.4" oninput="evaluateCase()">
+                </div>
+                <div>
+                  <label class="field-label" for="labPlt" style="font-weight:600; font-size:12px;">Platelets (× 10<sup>9</sup>/L)</label>
+                  <input type="number" id="labPlt" step="1" min="1" max="1000" placeholder="e.g., 145" oninput="evaluateCase()">
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-group">
+              <label class="field-label">Baseline Thrombotic Risk (Governs Early 12h Resumption)</label>
+              <div class="inline-radios">
+                <label><input type="radio" name="thrombRisk" value="standard" checked="" onchange="evaluateCase()"> Standard (24h restart for injections)</label>
+                <label><input type="radio" name="thrombRisk" value="high" onchange="evaluateCase()"> Elevated (CHA<sub>2</sub>DS<sub>2</sub>-VASc ≥ 5, stent beyond window, VTE 3–12 mo → 12h restart eligible)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE CLINICAL OUTPUT -->
+      <section class="output-sticky" aria-label="Clinical Recommendation Output">
+        <div id="outputContainer">
+        <div class="status-banner tier-1">
+          <div class="tier-flow">
+            <span class="badge b-green">Baseline: Tier 1</span>
+            <span class="badge b-green">Active: TIER 1: Low Risk</span>
+            
+            
+            
+          </div>
+          <div style="font-size:15px; font-weight:800; color:var(--blue-dark); margin-bottom:4px;">Thoracic / Lumbar Facet IA, MBB, or RFA</div>
+          <div style="font-size:12.6px; color:var(--text-muted);">Concordant: ASIPP 2024 &amp; ASRA 2018.</div>
+          
+        </div>
+        <div class="panel-card">
+          <div class="card-header">
+            <h2>Medication-by-Medication Action Plan</h2>
+            <span class="badge b-green">No Agents Selected</span>
+          </div>
+          <div class="card-body"><div class="empty-state" style="padding:20px 10px;">Select one or more medications, NSAIDs, or supplements on the left to generate exact pharmacokinetic hold and restart intervals for <strong>Thoracic / Lumbar Facet IA, MBB, or RFA</strong>.</div></div></div>
+        <div class="panel-card">
+          <div class="card-header">
+            <h2>Chart-Ready Clinical Summary</h2>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyChartNote()">📋 Copy Chart Note</button>
+              <span id="copyToast" class="copy-toast">Copied!</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="chartNoteBox" class="note-box">PERIPROCEDURAL ANTITHROMBOTIC ASSESSMENT (Hassassian–Patel 2026 Protocol)
+Procedure: Thoracic / Lumbar Facet IA, MBB, or RFA
+Risk Stratification: Baseline Tier 1 → Effective TIER 1: Low Risk
+
+Medication Plan:
+- No antithrombotic agents, NSAIDs, or supplements selected.
+
+Post-Procedure: Confirm normal neurologic examination prior to antithrombotic resumption.</div>
+          </div>
+        </div></div>
+      </section>
+
+    </main>
+
+    <!-- COLLAPSIBLE FULL REFERENCE DRAWER -->
+    <details id="refDrawer" class="ref-drawer" open="">
+      <summary class="">
+        <span>📚 Full Protocol Quick Reference (Hassassian–Patel 2026 — Original Tables, Rules &amp; Citations)</span>
+        <span id="drawerHint" style="font-size:12px; font-weight:600; color:#fde68a;">Click to Collapse ▲</span>
+      </summary>
+      <div class="ref-drawer-content ref-scope">
+        <div class="ref-toolbar">
+          <strong style="font-size: 13.5px;">Protocol Reference Quick Filter</strong>
+          <input type="text" id="refSearchBox" class="ref-search-input" placeholder="Filter reference tables (e.g., Eliquis, TFESI, Plavix)..." onkeyup="filterRefTables()">
+        </div>
+
+        <div id="refContent">
+          <div class="doc-header">
+            <h1>Periprocedural Antithrombotic Protocol for Interventional Pain</h1>
+            <p style="margin-bottom: 5px; font-size: 14px;" class=""><em class="">Clinical Synthesis &amp; Protocol Design: Sassan Hassassian, MD &amp;</em><em class="">&nbsp;Ketan Patel, MD</em></p>
+            <p style="margin-bottom: 5px;" class="">Evidence Synthesis: ASIPP (2024) • ASRA Pain (2018) • ASRA Regional (2025) • IPSIS FactFinders (2022–2024) • PAUSE (2019) &amp; BRIDGE (2015)</p>
+            <p style="font-size: 12.5px; font-weight: normal; color: var(--text-muted);" class="">This is practical, evidence-informed guidance designed to help physicians make safer periprocedural decisions for individual patients. <strong>Methodology Note:</strong> This protocol pairs ASIPP (2024) anatomical risk stratification with ASRA (2018/2025) 5-half-life pharmacokinetic hold intervals whenever medication interruption is required; intentional protocol-specific safety upgrades are noted inline.</p>
+          </div>
+
+          <div class="section-title">1. Procedure Risk Stratification &amp; Clinical Management Pathways</div>
+
+          <table id="refTable1">
+            <thead>
+              <tr>
+                <th style="width: 19%;">Risk Tier</th>
+                <th style="width: 43%;">Included Interventional Procedures</th>
+                <th style="width: 38%;">Antithrombotic Management Strategy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Risk Tier" style="border-left: 5px solid #059669;">
+                  <span class="badge b-green">TIER 1: Low Risk</span><br>
+                  <span class="c-blue">Extraspinal, Superficial &amp; Posterior Spine</span><br>
+                  <small>Concordant: ASIPP 2024 &amp; ASRA 2018 where addressed</small>
+                </td>
+                <td data-label="Included Interventional Procedures">
+                  <ul>
+                    <li><strong class="">Thoracic &amp; Lumbar Facet:</strong> Intra-articular (IA), Medial Branch Block (MBB), and Radiofrequency Ablation (RFA)</li>
+                    <li><strong>Sacroiliac Joint Complex:</strong> SIJ IA injection, sacral lateral branch blocks &amp; RFA</li>
+                    <li><strong>Peripheral Musculoskeletal &amp; Nerves:</strong> Large/small joints, bursa, tendons, trigger points (incl. piriformis); peripheral nerve blocks (occipital, genicular, suprascapular, trigeminal branches)</li>
+                    <li><strong>Superficial Neuromodulation &amp; Pumps:</strong> Extremity PNS trial/implant/removal; Intrathecal pump refill; Pocket-only IPG/pump revision or generator replacement</li>
+                    <li><strong>Other:</strong> Ganglion impar block; Transnasal (topical) SPG block</li>
+                  </ul>
+                </td>
+                <td data-label="Antithrombotic Management Strategy">
+                  <span class="c-green">CONTINUE ALL</span> antiplatelets (Aspirin/ASA, NSAIDs, P2Y12i), Warfarin (Coumadin, Jantoven), and DOACs.<br>
+                  <ul>
+                    <li><strong>Warfarin:</strong> Confirm INR ≤ 3.0 within prior 7 days.</li>
+                    <li><strong>DOACs:</strong> Hold morning dose until <em>after</em> procedure on procedure day. If CrCl &lt; 30 mL/min, omit the day's dose entirely.</li>
+                    <li><strong>Exception (Heparins):</strong> Standard holds apply to LMWH (12h proph / 24h tx) and IV/SC UFH.</li>
+                  </ul>
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Risk Tier" style="border-left: 5px solid #d97706; background-color: #fffdf5;">
+                  <span class="badge b-gold">TIER 2: Conditional</span><br>
+                  <span class="c-gold">Physician Discretion Zone</span><br>
+                  <small>ASIPP 2024 and ASRA 2018 differ by one risk level</small>
+                </td>
+                <td data-label="Included Interventional Procedures">
+                  <ul>
+                    <li><strong>Lumbar Transforaminal ESI (TFESI) at L3, L4, L5, or S1</strong></li>
+                    <li><strong>Cervical Facet IA &amp; Cervical MBB</strong> <small>(fine-gauge needle, 22G–25G)</small></li>
+                    <li><strong>Lumbar Medial Branch PNS</strong> <small>(percutaneous temporary leads only; e.g., SPRINT)</small></li>
+                  </ul>
+                </td>
+                <td data-label="Antithrombotic Management Strategy">
+                  <strong>DEFAULT: Pathway A unless a trigger applies (override with reason recorded):</strong>
+                  <ul>
+                    <li><span class="c-green">Pathway A (Continue):</span> Continue Aspirin/ASA, NSAIDs, P2Y12i, DOACs (dose after procedure), and Warfarin (require <strong>INR ≤ 3.0 within prior 7 days</strong>).
+                    <ul>
+                      <li><em>DOAC timing (Pathway A):</em> <strong>Once-daily DOACs:</strong> take dose after procedure. <strong>Twice-daily DOACs:</strong> require <strong>≥ 24 hours</strong> from the last dose to needle placement.</li>
+                    </ul>
+                    </li>
+                    <li><span class="c-red">Pathway B (Hold):</span> Apply full <strong>Tier 3A</strong> holds if triggered by risk modifiers.</li>
+                  </ul>
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Risk Tier" style="border-left: 5px solid #ea580c;">
+                  <span class="badge b-orange">TIER 3A: Intermediate</span><br>
+                  <span class="c-blue">Low Canal &amp; Rostral Foramina</span><br>
+                  <small>Below Conus / Radiculomedullary Zone</small>
+                </td>
+                <td data-label="Included Interventional Procedures">
+                  <ul>
+                    <li><strong>Caudal ESI</strong> &amp; catheter-based caudal adhesiolysis</li>
+                    <li><strong>L5–S1 Interlaminar ESI</strong> (and L5–S1 epidural blood patch)</li>
+                    <li><strong>L1–L2, Thoracic, &amp; Cervical TFESI</strong></li>
+                    <li><strong>Cervical Medial Branch RFA</strong> <small>(protocol upgrade from ASIPP Low to align with ASRA Intermediate, due to 18G–20G cannula gauge and multi-pass technique)</small></li>
+                    <li><strong>Lumbar Medial Branch PNS Implants</strong> <small>(permanent IPG; e.g., ReActiv8)</small></li>
+                  </ul>
+                </td>
+                <td data-label="Antithrombotic Management Strategy">
+                  <span class="c-red">HOLD ALL ANTICOAGULANTS &amp; P2Y12 INHIBITORS</span> per Section 2.<br>
+                  <ul>
+                    <li><span class="c-green">CONTINUE:</span> Aspirin (any dose), NSAIDs, Cilostazol/Dipyridamole, Fish Oil, Cannabis.</li>
+                  </ul>
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Risk Tier" style="border-left: 5px solid #dc2626;">
+                  <span class="badge b-red">TIER 3B: High Risk</span><br>
+                  <span class="c-red">Rostral Canal, Deep Plexus, Intradiscal &amp; Implants</span><br>
+                  <small>Non-Compressible / Surgical</small>
+                </td>
+                <td data-label="Included Interventional Procedures">
+                  <ul>
+                    <li><strong>Rostral Interlaminar ESIs:</strong> Lumbar ILESI at L4–5 and rostral, Thoracic/Cervical ILESI (and EBP at these levels)</li>
+                    <li><strong>Sympathetic &amp; Deep Plexus Blocks:</strong> stellate, thoracic sympathetic, splanchnic, celiac, lumbar sympathetic, hypogastric; lumbar plexus (psoas compartment)</li>
+                    <li><strong>Deep Cranial Blocks:</strong> trigeminal (Gasserian) ganglion, needle-approach SPG, cranial nerve stimulation</li>
+                    <li><strong>Intradiscal Procedures &amp; Interlaminar or Transforaminal Percutaneous Adhesiolysis</strong></li>
+                    <li><strong>Implants &amp; Spine Interventions:</strong> SCS/DRG trials, implants, permanent lead revision or removal, Intrathecal pump, MILD, Intracept, Vertebral augmentation, Fusion, Interspinous spacer, Cervical/Thoracic PNS</li>
+                  </ul>
+                </td>
+                <td data-label="Antithrombotic Management Strategy">
+                  <span class="c-red">HOLD ALL ANTICOAGULANTS &amp; P2Y12 INHIBITORS</span> per Section 2.<br>
+                  <strong class="c-red">PLUS ADDITIONAL TIER 3B HOLDS:</strong>
+                  <ul>
+                    <li><strong>Aspirin (Primary Prev only):</strong> Hold <strong>6 days</strong>. <em>(Continue if Secondary Prev).</em></li>
+                    <li><strong>Non-selective NSAIDs:</strong> Hold <strong>1–10 days</strong>. <em>(Continue COX-2 inhibitors).</em></li>
+                    <li><strong>Cilostazol/Dipyridamole:</strong> Hold <strong>2 days</strong>.</li>
+                    <li><strong>Supplements:</strong> Hold <strong>6 days</strong>. <strong>Cannabis:</strong> Hold <strong>5 days</strong>.</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="box-gold">
+            <strong class="c-gold" style="font-size: 14px;">⚖️ Pathophysiological &amp; Clinical Risk Analysis for Tier 2:</strong>
             <ul>
-              <li><strong>Thoracic &amp; Lumbar Facet:</strong> Intra-articular (IA), Medial Branch Block (MBB), and Radiofrequency Ablation (RFA)</li>
-              <li><strong>Sacroiliac Joint Complex:</strong> SIJ IA injection, sacral lateral branch blocks &amp; RFA</li>
-              <li><strong>Peripheral Musculoskeletal &amp; Nerves:</strong> Large/small joints, bursa, tendons, trigger points (incl. piriformis); peripheral nerve blocks (occipital, genicular, suprascapular, trigeminal branches)</li>
-              <li><strong>Superficial Neuromodulation &amp; Pumps:</strong> Extremity PNS trial/implant/removal; Intrathecal pump refill; Pocket-only IPG/pump revision or generator replacement</li>
-              <li><strong>Other:</strong> Ganglion impar block; Transnasal (topical) SPG block</li>
+              <li><strong>Anatomical &amp; Clinical Modifiers Favoring a Tier 3A Hold in Tier 2:</strong> Upgrade a Tier 2 procedure to a <strong>Tier 3A Hold</strong> (if medically safe to interrupt) when the patient has: (1) Severe central or foraminal stenosis at the target level, (2) Needle gauge of <strong>22G or larger bore</strong> for Lumbar TFESI, or (3) Concurrent bleeding risk modifiers (platelets &lt; 100 × 10<sup>9</sup>/L, advanced hepatic/renal disease, or concurrent SSRI/SNRI plus NSAID/antiplatelet use). <em>(Note: Dual non-aspirin therapy does not require a full Tier 3A hold; hold at least one agent per Section 3 to proceed under Pathway A).</em></li>
             </ul>
-          </td>
-          <td data-label="Antithrombotic Management Strategy">
-            <span class="c-green">CONTINUE ALL</span> antiplatelets (Aspirin/ASA, NSAIDs, P2Y12i), Warfarin (Coumadin, Jantoven), and DOACs.<br>
-            <ul>
-              <li><strong>Warfarin:</strong> Confirm INR ≤ 3.0 within prior 7 days.</li>
-              <li><strong>DOACs:</strong> Hold morning dose until <em>after</em> procedure on procedure day. If CrCl &lt; 30 mL/min, omit the day's dose entirely.</li>
-              <li><strong>Exception (Heparins):</strong> Standard holds apply to LMWH (12h proph / 24h tx) and IV/SC UFH.</li>
-            </ul>
-          </td>
-        </tr>
+          </div>
 
-        <tr>
-          <td data-label="Risk Tier" style="border-left: 5px solid #d97706; background-color: #fffdf5;">
-            <span class="badge b-gold">TIER 2: Conditional</span><br>
-            <span class="c-gold">Physician Discretion Zone</span><br>
-            <small>ASIPP 2024 and ASRA 2018 differ by one risk level</small>
-          </td>
-          <td data-label="Included Interventional Procedures">
+          <div class="box-blue">
+            <strong class="c-blue" style="font-size: 14px;">🎯 Transforaminal Procedures Quick Reference:</strong>
             <ul>
-              <li><strong>Lumbar Transforaminal ESI (TFESI) at L3, L4, L5, or S1</strong></li>
-              <li><strong>Cervical Facet IA &amp; Cervical MBB</strong> <small>(fine-gauge needle, 22G–25G)</small></li>
-              <li><strong>Lumbar Medial Branch PNS</strong> <small>(percutaneous temporary leads only; e.g., SPRINT)</small></li>
+              <li><strong>Lower Lumbar (L3, L4, L5, S1) TFESI:</strong> <strong>Tier 2 (Conditional)</strong>. <em>Default (Pathway A):</em> Continue Aspirin/ASA, NSAIDs, P2Y12i, DOACs (dose after procedure; twice-daily DOACs ≥ 24 h from last dose), and Warfarin (INR ≤ 3.0 within prior 7 days). <em>Upgrade to Tier 3A Hold if:</em> severe stenosis at target, needle of <strong>22G or larger bore</strong>, or bleeding co-factors (platelets &lt; 100 × 10<sup>9</sup>/L, ESRD/hepatic disease, SSRI/SNRI + NSAID/antiplatelet). <em>(Note: Dual non-aspirin therapy requires holding at least one agent per Section 3).</em></li>
+              <li><strong>Upper Lumbar (L1-L2), Thoracic, &amp; Cervical TFESI:</strong> <strong>Tier 3A (Intermediate)</strong>. <em>Default:</em> Hold all anticoagulants and P2Y12 inhibitors. Continue Aspirin, NSAIDs, Cilostazol/Dipyridamole, Fish Oil, Cannabis.</li>
+              <li><strong>Transforaminal Percutaneous Adhesiolysis:</strong> <strong>Tier 3B (High Risk)</strong>. <em>Default:</em> Hold all anticoagulants and P2Y12 inhibitors. <em>Additional Holds:</em> Primary prevention Aspirin (6 days), non-selective NSAIDs (1–10 days), Cilostazol/Dipyridamole (2 days), Supplements (6 days), Cannabis (5 days).</li>
             </ul>
-          </td>
-          <td data-label="Antithrombotic Management Strategy">
-            <strong>DEFAULT: Pathway A unless a trigger applies (override with reason recorded):</strong>
+          </div>
+
+          <div class="section-title">2. Pharmacokinetic Hold &amp; Resumption Schedule</div>
+
+          <div class="box-blue">
+            <p style="margin-bottom: 6px;"><strong>⏱️ Dose Counting Rule:</strong> Count hours from the last dose. For a <strong>72-hour DOAC hold</strong> (ASRA neuraxial standard), strictly calculate 72 hours from the exact time of the last administered dose to the time of needle placement.</p>
+            <p><strong>Stimulator Trials:</strong> Agents held for a stimulator trial stay held until 24 hours after the trial leads are removed (warfarin: the evening of removal). Removing trial leads does not require a new hold.</p>
+          </div>
+
+          <table id="refTable2">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Medication &amp; Class</th>
+                <th style="width: 17%;">Tier 3A (Intermediate)<br><small>&amp; Tier 2 Pathway B</small></th>
+                <th style="width: 19%;">Tier 3B (High Risk)</th>
+                <th style="width: 25%;">Pharmacokinetic &amp; Renal Nuances</th>
+                <th style="width: 17%;">Restart Post-Procedure<br><small>(Normal Neuro Check)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Aspirin (ASA, Bayer, Ecotrin)</span><br><small>Irreversible COX-1 inhibitor</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
+                <td data-label="Tier 3B (High Risk)"><strong>Primary Prev:</strong> <span class="c-red">6 days</span><br><strong>Secondary Prev:</strong> <span class="c-green">Continue</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances"><strong>Secondary prevention</strong> = CAD, prior MI/PCI/CABG, CVA/TIA, PAD, or carotid disease. Document shared decision.</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">COX-2 Inhibitors</span><br><small>Celecoxib (Celebrex), Meloxicam ≤ 7.5mg</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-green">Continue</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Spares platelet COX-1 thromboxane A<sub>2</sub> synthesis. Meloxicam 15 mg daily loses COX-2 selectivity (treat as non-selective).</td>
+                <td data-label="Restart Post-Procedure">Not applicable</td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Non-Selective NSAIDs</span><br><small>Reversible COX-1/2 inhibitors</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
+                <td data-label="Tier 3B (High Risk)">
+                  <strong>1d:</strong> Ibuprofen, Diclofenac, Ketorolac<br>
+                  <strong>2d:</strong> Indomethacin, Etodolac<br>
+                  <strong>4d:</strong> Naproxen, Meloxicam (15mg)<br>
+                  <strong>6d:</strong> Nabumetone<br>
+                  <strong>10d:</strong> Piroxicam, Oxaprozin
+                </td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Based on 5 elimination half-lives (ASRA). ASIPP permits continuation; this protocol holds at Tier 3B.</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Clopidogrel (Plavix)</span><br><small>Irreversible P2Y12 inhibitor</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">7 days</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">7 days</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">7-day hold reflects ASRA standard (CHEST/ASIPP allow 5–6 d).</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong><br><small>(12h if high thrombotic risk)</small></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Prasugrel (Effient)</span><br><small>Irreversible P2Y12 inhibitor</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">7 days</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">7 days</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">7-day hold is the lower end of the ASRA range (7–10 d), supported by the RECOVERY trial and AHA/ACC 2024 guideline.</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong><br><small>(12h if high thrombotic risk)</small></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Ticagrelor (Brilinta)</span><br><small>Reversible allosteric P2Y12i</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">5 days</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">5 days</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Reversible receptor kinetics (ASRA 5d; CHEST/AHA/ACC allow 3–5d).</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong><br><small>(12h if high thrombotic risk)</small></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Cilostazol (Pletal) / Dipyridamole (Persantine)</span><br><small>PDE3i / Aggrenox (ASA/Dipyridamole ER)</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">2 days (48 hours)</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">For <strong>Aggrenox</strong> post-CVA, substitute Aspirin 81 mg daily during hold.</td>
+                <td data-label="Restart Post-Procedure"><strong>12 hours</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Pentosan polysulfate (Elmiron)</span><br><small>Heparinoid</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">5 days</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">5 days</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Weak heparin-like anticoagulant properties.</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Warfarin (Coumadin, Jantoven)</span><br><small>Vitamin K epoxide reductase inhibitor</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">5 days standard, or 3 days</span> <small>(day-of <strong>INR &lt; 1.5</strong> required for either)</small>.</td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">5 days</span> &amp; day-of <strong>INR ≤ 1.2</strong> <small>(conservative protocol threshold)</small></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Universal INR Rules: Day-of INR required for 3A (&lt; 1.5) and 3B (≤ 1.2). INR ≤ 3.0 within the prior 7 days wherever warfarin is continued (Tier 1 &amp; Tier 2 Pathway A). Mechanical valves: see Section 3. If INR is above threshold, reschedule and notify prescriber.</td>
+                <td data-label="Restart Post-Procedure"><strong>Evening of procedure</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Xa DOACs (Treatment):</span><br><small>Apixaban (Eliquis), Rivaroxaban (Xarelto), Edoxaban (Savaysa)</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">72 hours</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">72 hours</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">72h reflects ASRA 5-half-life standard (PAUSE/CHEST/ASIPP describe ~2d / 60–68h holds, which may be considered in high thrombotic risk). Includes reduced AF doses.</td>
+                <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 24h <small>(12h if high thrombotic risk)</small><br><strong>Implants:</strong> 48h</td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Dabigatran (Pradaxa)</span><br><small>Direct Thrombin (IIa) Inhibitor</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><strong>CrCl ≥ 50:</strong> <span class="c-red">72h</span><br><strong>CrCl 30–49:</strong> <span class="c-red">120h (5d)</span></td>
+                <td data-label="Tier 3B (High Risk)"><strong>CrCl ≥ 50:</strong> <span class="c-red">72h</span><br><strong>CrCl 30–49:</strong> <span class="c-red">120h (5d)</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">~80% renal clearance; intervals reflect ASRA (PAUSE/ASIPP: 2d if CrCl ≥ 50, 3–4d if CrCl 30–49). CrCl &lt; 30 mL/min: defer unless a dabigatran level &lt; 30 ng/mL is confirmed.</td>
+                <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 24h <small>(12h if high thrombotic risk)</small><br><strong>Implants:</strong> 48h</td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Low-Dose VTE Prophylaxis DOACs</span><br><small>CrCl &gt; 30 &amp; Weight &gt; 60 kg</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><strong>Apixaban</strong> (2.5 BID): <span class="c-red">36h</span><br><strong>Rivaroxaban</strong> (10 QD): <span class="c-red">24h</span><br><strong>Dabigatran</strong> (220 QD): <span class="c-red">48h</span></td>
+                <td data-label="Tier 3B (High Risk)"><strong>Apixaban</strong> (2.5 BID): <span class="c-red">36h</span><br><strong>Rivaroxaban</strong> (10 QD): <span class="c-red">24h</span><br><strong>Dabigatran</strong> (220 QD): <span class="c-red">48h</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Applies strictly to labeled VTE prophylaxis per ASRA 2025. AF patients require full 72-hour hold.</td>
+                <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 6h<br><strong>Implants:</strong> 24h</td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">LMWH — Therapeutic</span><br><small>Enoxaparin (Lovenox) 1 mg/kg BID or 1.5 mg/kg QD</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">24 hours</span><br><small>(48h if CrCl &lt; 30)</small></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">24 hours</span><br><small>(48h if CrCl &lt; 30)</small></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Applies to Tier 1 as well.</td>
+                <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 24h<br><strong>Implants:</strong> 48h</td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">LMWH — Prophylactic</span><br><small>Enoxaparin (Lovenox) 40 mg QD or 30 mg BID</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">12 hours</span><br><small>(24h if CrCl &lt; 30)</small></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-red">12 hours</span><br><small>(24h if CrCl &lt; 30)</small></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Applies to Tier 1 as well.</td>
+                <td data-label="Restart Post-Procedure"><strong>12 hours</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Unfractionated Heparin (UFH)</span><br><small>IV &amp; Subcutaneous</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B">
+                  <strong>IV:</strong> <span class="c-red">6h</span> + normal aPTT<br>
+                  <strong>SC ≤ 5,000U BID/TID:</strong> <span class="c-red">6h</span><br>
+                  <strong>SC 7,500–10,000U BID (≤ 20,000U/day):</strong> <span class="c-red">12h</span> + normal aPTT<br>
+                  <strong>SC &gt; 10,000U per dose or &gt; 20,000U/day:</strong> <span class="c-red">24h</span> + normal aPTT
+                </td>
+                <td data-label="Tier 3B (High Risk)">Same as Tier 3A</td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">For Tier 1, hold IV or SC heparin for 6 hours. Verify platelet count if on UFH &gt; 4 days to screen for HIT.</td>
+                <td data-label="Restart Post-Procedure"><strong>Tier 1:</strong> 2h<br><strong>Tier 3 injections:</strong> 8h<br><strong>Implants:</strong> 24h</td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">Supplements &amp; Cannabis</span><br><small>Fish Oil, Vit E &gt; 400 IU, Garlic, Ginkgo, THC/CBD</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
+                <td data-label="Tier 3B (High Risk)"><strong>Supplements:</strong> <span class="c-red">6 days</span><br><strong>Cannabis:</strong> <span class="c-red">5 days</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Enforce strictly for Tier 3B implants.</td>
+                <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
+              </tr>
+              <tr>
+                <td data-label="Medication &amp; Class"><span class="c-blue">SSRIs &amp; SNRIs</span><br><small>Fluoxetine, Sertraline, Duloxetine, Venlafaxine, etc.</small></td>
+                <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
+                <td data-label="Tier 3B (High Risk)"><span class="c-green">Continue</span></td>
+                <td data-label="Pharmacokinetic &amp; Renal Nuances">Record as a bleeding co-factor only when paired with NSAIDs or antiplatelets.</td>
+                <td data-label="Restart Post-Procedure">Not applicable</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="section-title">3. Essential Operational Rules (Self-Contained Governance)</div>
+
+          <div class="box-red">
+            <strong class="c-red" style="font-size: 14px;">🛑 1. Absolute "Do Not Hold / Defer Elective Procedure" Thrombotic Windows (AHA/ACC 2024, CHEST 2022, ASIPP 2024):</strong>
             <ul>
-              <li><span class="c-green">Pathway A (Continue):</span> Continue Aspirin/ASA, NSAIDs, P2Y12i, DOACs (dose after procedure), and Warfarin (require <strong>INR ≤ 3.0 within prior 7 days</strong>).
-              <ul>
-                <li><em>DOAC timing (Pathway A):</em> <strong>Once-daily DOACs:</strong> take dose after procedure. <strong>Twice-daily DOACs:</strong> require <strong>≥ 24 hours</strong> from the last dose to needle placement.</li>
-              </ul>
+              <li><strong>Drug-Eluting Stent (DES):</strong> Within <strong>6 months</strong> (elective PCI) or <strong>12 months</strong> (ACS, left main coronary artery disease, or complex anatomy) <em>(AHA/ACC 2024; left main disease is a protocol safety rule)</em>.</li>
+              <li><strong>Bare-Metal Stent (BMS):</strong> Within <strong>30 days</strong> <em>(AHA/ACC 2024)</em>.</li>
+              <li><strong>Acute Coronary Syndrome (ACS) without stent:</strong> Within <strong>3 months</strong> <em>(per ASIPP 2024 Table 13 &amp; protocol safety rule; balloon angioplasty without stent requires ≥ 14 days per AHA/ACC 2024)</em>.</li>
+              <li><strong>Prior Stent Thrombosis:</strong> No P2Y12 interruption permitted without explicit Cardiology written agreement <em>(protocol safety rule)</em>.</li>
+              <li><strong>VTE or Stroke/TIA:</strong> Within <strong>3 months</strong> <em>(CHEST 2022 / ASIPP 2024)</em>.</li>
+              <li><strong>Mechanical Heart Valve, Left Ventricular Assist Device (LVAD), or Thromboembolism During a Prior Interruption:</strong> No practice-level hold; requires the treating cardiologist or hematologist. Extraspinal Tier 1 procedures (joints, soft tissue, peripheral nerve blocks) may proceed at an INR within the patient's documented target range; spinal Tier 1 and Tier 2 (Pathway A) procedures at INR ≤ 3.0.</li>
+              <li><strong>No Routine Heparin Bridging (BRIDGE, PAUSE):</strong> If the treating specialist requires bridging for a warfarin hold, defer the Tier 3 procedure or convert to a Tier 1 or Tier 2 option with warfarin continued.</li>
+            </ul>
+          </div>
+
+          <div class="box-blue">
+            <strong class="c-blue" style="font-size: 14px;">💉 2. Dual Therapy, Co-Factors &amp; Early Resumption Rules:</strong>
+            <ul>
+              <li><strong>Dual Therapy Rules:</strong>
+                <br>• <em>Aspirin (ASA) + 1 Anticoagulant/P2Y12i:</em> Continue Secondary Prevention Aspirin; manage the second drug per the procedure's Risk Tier.
+                <br>• <em>Two Non-Aspirin Agents (e.g., Apixaban + Clopidogrel):</em> <strong>Tier 1 (Extraspinal):</strong> May continue both with informed consent. <strong>Tier 2 (L3–S1 TFESI / Cervical Facet):</strong> Must hold at least one agent (prescriber designates which to hold) per Tier 3A intervals. <strong>Tier 3A (Intermediate):</strong> Upgrade to <strong>Tier 3B (High Risk)</strong> management.
               </li>
-              <li><span class="c-red">Pathway B (Hold):</span> Apply full <strong>Tier 3A</strong> holds if triggered by risk modifiers.</li>
+              <li><strong>Bleeding Co-Factors (Tier-Upgrading Rule):</strong> Presence of <strong>thrombocytopenia (Platelets &lt; 100 × 10<sup>9</sup>/L)</strong>, advanced cirrhosis/coagulopathy, ESRD/dialysis, or concurrent SSRI/SNRI + antiplatelet/NSAID therapy upgrades a procedure by one risk tier (Tier 1 → Tier 2; Tier 2 → Tier 3A; Tier 3A → Tier 3B). Advanced age alone is recorded but does not mandate a tier upgrade.</li>
+              <li><strong>High Thrombotic Risk — Early 12-Hour Resumption (ASIPP 2024):</strong> Standard resumption for non-implant injections is 24 hours. However, in patients with elevated thrombotic risk who are cleared for a hold (e.g., CHA<sub>2</sub>DS<sub>2</sub>-VASc ≥ 5, coronary stent beyond its mandatory window, VTE 3–12 months ago), P2Y12 inhibitors or DOACs may be resumed at <strong>12 hours post-procedure</strong> for non-implant injections once a normal neurologic check is documented (after implants, maintain 48 hours for treatment-dose DOACs and 24 hours for P2Y12 inhibitors).</li>
             </ul>
-          </td>
-        </tr>
+          </div>
 
-        <tr>
-          <td data-label="Risk Tier" style="border-left: 5px solid #ea580c;">
-            <span class="badge b-orange">TIER 3A: Intermediate</span><br>
-            <span class="c-blue">Low Canal &amp; Rostral Foramina</span><br>
-            <small>Below Conus / Radiculomedullary Zone</small>
-          </td>
-          <td data-label="Included Interventional Procedures">
-            <ul>
-              <li><strong>Caudal ESI</strong> &amp; catheter-based caudal adhesiolysis</li>
-              <li><strong>L5–S1 Interlaminar ESI</strong> (and L5–S1 epidural blood patch)</li>
-              <li><strong>L1–L2, Thoracic, &amp; Cervical TFESI</strong></li>
-              <li><strong>Cervical Medial Branch RFA</strong> <small>(protocol upgrade from ASIPP Low / aligned with ASRA Intermediate &amp; IPSIS 2022 due to 18G–20G cannula gauge and multi-pass technique)</small></li>
-              <li><strong>Lumbar Medial Branch PNS Implants</strong> <small>(permanent IPG; e.g., ReActiv8)</small></li>
-            </ul>
-          </td>
-          <td data-label="Antithrombotic Management Strategy">
-            <span class="c-red">HOLD ALL ANTICOAGULANTS &amp; P2Y12 INHIBITORS</span> per Section 2.<br>
-            <ul>
-              <li><span class="c-green">CONTINUE:</span> Aspirin (any dose), NSAIDs, Cilostazol/Dipyridamole, Fish Oil, Cannabis.</li>
-            </ul>
-          </td>
-        </tr>
+          <div class="section-title">External Validation Panel</div>
+          <p style="font-size: 13px; margin-bottom: 12px; padding-left: 14px;"><em>Pending formal external expert review.</em></p>
 
-        <tr>
-          <td data-label="Risk Tier" style="border-left: 5px solid #dc2626;">
-            <span class="badge b-red">TIER 3B: High Risk</span><br>
-            <span class="c-red">Rostral Canal, Deep Plexus, Intradiscal &amp; Implants</span><br>
-            <small>Non-Compressible / Surgical</small>
-          </td>
-          <td data-label="Included Interventional Procedures">
-            <ul>
-              <li><strong>Rostral Interlaminar ESIs:</strong> Lumbar ILESI at L4–5 and rostral, Thoracic/Cervical ILESI (and EBP at these levels)</li>
-              <li><strong>Sympathetic &amp; Deep Plexus Blocks:</strong> stellate, thoracic sympathetic, splanchnic, celiac, lumbar sympathetic, hypogastric; lumbar plexus (psoas compartment)</li>
-              <li><strong>Deep Cranial Blocks:</strong> trigeminal (Gasserian) ganglion, needle-approach SPG, cranial nerve stimulation</li>
-              <li><strong>Intradiscal Procedures &amp; Interlaminar or Transforaminal Percutaneous Adhesiolysis</strong></li>
-              <li><strong>Implants &amp; Spine Interventions:</strong> SCS/DRG trials, implants, permanent lead revision or removal, Intrathecal pump, MILD, Intracept, Vertebral augmentation, Fusion, Interspinous spacer, Cervical/Thoracic PNS</li>
-            </ul>
-          </td>
-          <td data-label="Antithrombotic Management Strategy">
-            <span class="c-red">HOLD ALL ANTICOAGULANTS &amp; P2Y12 INHIBITORS</span> per Section 2.<br>
-            <strong class="c-red">PLUS ADDITIONAL TIER 3B HOLDS:</strong>
-            <ul>
-              <li><strong>Aspirin (Primary Prev only):</strong> Hold <strong>6 days</strong>. <em>(Continue if Secondary Prev).</em></li>
-              <li><strong>Non-selective NSAIDs:</strong> Hold <strong>1–10 days</strong>. <em>(Continue COX-2 inhibitors).</em></li>
-              <li><strong>Cilostazol/Dipyridamole:</strong> Hold <strong>2 days</strong>.</li>
-              <li><strong>Supplements:</strong> Hold <strong>6 days</strong>. <strong>Cannabis:</strong> Hold <strong>5 days</strong>.</li>
-            </ul>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+          <div class="section-title">References</div>
+          <ul style="font-size: 12px; color: var(--text-muted);">
+            <li>Manchikanti L, Sanapati MR, Nampiaparampil D, et al. Perioperative management of antiplatelet and anticoagulant therapy in patients undergoing interventional techniques: 2024 updated guidelines from the American Society of Interventional Pain Physicians (ASIPP). <em>Pain Physician</em> 2024;27(S6):S1-S94.</li>
+            <li>Narouze S, Benzon HT, Provenzano D, et al. Interventional spine and pain procedures in patients on antiplatelet and anticoagulant medications (second edition): guidelines from the American Society of Regional Anesthesia and Pain Medicine, the European Society of Regional Anaesthesia and Pain Therapy, the American Academy of Pain Medicine, the International Neuromodulation Society, the North American Neuromodulation Society, and the World Institute of Pain. <em>Reg Anesth Pain Med</em> 2018;43:225-262.</li>
+            <li>Kopp SL, Vandermeulen E, McBane RD, et al. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine evidence-based guidelines (fifth edition). <em>Reg Anesth Pain Med</em> 2026;51(11):1233-1261. Published online January 2025.</li>
+            <li>Douketis JD, Spyropoulos AC, Murad MH, et al. Perioperative management of antithrombotic therapy: an American College of Chest Physicians clinical practice guideline. <em>Chest</em> 2022;162:e207-e243.</li>
+            <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM guideline for perioperative cardiovascular management for noncardiac surgery. <em>Circulation</em> 2024;150:e351-e442.</li>
+            <li>Smith C, Miller DC, Saffarian M, McCormick ZL. FactFinders for patient safety: antithrombotics and interventional pain procedures, lumbar transforaminal epidural steroid injections and lumbar medial branch radiofrequency neurotomy. <em>Interv Pain Med</em> 2022;1(1):100008.</li>
+            <li>Lee H, Saffarian M, Babaria V, McCormick ZL. FactFinders for patient safety: anticoagulant and antiplatelet agents and cervical medial branch procedures. <em>Interv Pain Med</em> 2022;1(2):100090.</li>
+            <li>Holder EK, Lee H, Raghunandan A, et al. FactFinders for patient safety: minimizing risks with cervical epidural injections. <em>Interv Pain Med</em> 2024;3(3):100430.</li>
+            <li>Endres S, Shufelt A, Bogduk N. The risks of continuing or discontinuing anticoagulants for patients undergoing common interventional pain procedures. <em>Pain Med</em> 2017;18:403-409.</li>
+            <li>Endres S, Hefti K, Schlimgen E, Bogduk N. Update of a study of not ceasing anticoagulants for patients undergoing injection procedures for spinal pain. <em>Pain Med</em> 2020;21:918-921.</li>
+            <li>Douketis JD, Spyropoulos AC, Duncan J, et al. Perioperative management of patients with atrial fibrillation receiving a direct oral anticoagulant (PAUSE). <em>JAMA Intern Med</em> 2019;179:1469-1478.</li>
+            <li>Douketis JD, Spyropoulos AC, Kaatz S, et al. Perioperative bridging anticoagulation in patients with atrial fibrillation (BRIDGE). <em>N Engl J Med</em> 2015;373:823-833.</li>
+            <li>Price MJ, Walder JS, Baker BA, et al. Recovery of platelet function after discontinuation of prasugrel or clopidogrel maintenance dosing in aspirin-treated patients with stable coronary disease: the RECOVERY trial. <em>J Am Coll Cardiol</em> 2012;59:2338-2343.</li>
+            <li>White RH, McKittrick T, Hutchinson R, Twitchell J. Temporary discontinuation of warfarin therapy: changes in the international normalized ratio. <em>Ann Intern Med</em> 1995;122:40-42.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
 
-    <!-- CLINICAL RISK ANALYSIS FOR TIER 2 -->
-    <div class="box-gold">
-      <strong class="c-gold" style="font-size: 14px;">⚖️ Pathophysiological &amp; Clinical Risk Analysis for Tier 2:</strong>
-      <ul>
-        <li><strong>Anatomical &amp; Clinical Modifiers Favoring a Tier 3A Hold in Tier 2:</strong> Upgrade a Tier 2 procedure to a <strong>Tier 3A Hold</strong> (if medically safe to interrupt) when the patient has: (1) Severe central or foraminal stenosis at the target level, (2) Needle gauge of <strong>22G or larger bore</strong> for Lumbar TFESI, or (3) Concurrent bleeding risk modifiers (platelets &lt; 100 × 10<sup>9</sup>/L, advanced hepatic/renal disease, or concurrent SSRI/SNRI plus NSAID/antiplatelet use). <em>(Note: Dual non-aspirin therapy does not require a full Tier 3A hold; hold at least one agent per Section 3 to proceed under Pathway A).</em></li>
-      </ul>
-    </div>
-
-    <!-- TRANSFORAMINAL QUICK REFERENCE -->
-    <div class="box-blue">
-      <strong class="c-blue" style="font-size: 14px;">🎯 Transforaminal Procedures Quick Reference:</strong>
-      <ul>
-        <li><strong>Lower Lumbar (L3, L4, L5, S1) TFESI:</strong> <strong>Tier 2 (Conditional)</strong>. <em>Default (Pathway A):</em> Continue Aspirin/ASA, NSAIDs, P2Y12i, DOACs (dose after procedure; twice-daily DOACs ≥ 24 h from last dose), and Warfarin (INR ≤ 3.0 within prior 7 days). <em>Upgrade to Tier 3A Hold if:</em> severe stenosis at target, needle of <strong>22G or larger bore</strong>, or bleeding co-factors (platelets &lt; 100 × 10<sup>9</sup>/L, ESRD/hepatic disease, SSRI/SNRI + NSAID/antiplatelet). <em>(Note: Dual non-aspirin therapy requires holding at least one agent per Section 3).</em></li>
-        <li><strong>Upper Lumbar (L1-L2), Thoracic, &amp; Cervical TFESI:</strong> <strong>Tier 3A (Intermediate)</strong>. <em>Default:</em> Hold all anticoagulants and P2Y12 inhibitors. Continue Aspirin, NSAIDs, Cilostazol/Dipyridamole, Fish Oil, Cannabis.</li>
-        <li><strong>Transforaminal Percutaneous Adhesiolysis:</strong> <strong>Tier 3B (High Risk)</strong>. <em>Default:</em> Hold all anticoagulants and P2Y12 inhibitors. <em>Additional Holds:</em> Primary prevention Aspirin (6 days), non-selective NSAIDs (1–10 days), Cilostazol/Dipyridamole (2 days), Supplements (6 days), Cannabis (5 days).</li>
-      </ul>
-    </div>
-
-    <!-- SECTION 2 -->
-    <div class="section-title">2. Pharmacokinetic Hold &amp; Resumption Schedule</div>
-
-    <div class="box-blue">
-      <p style="margin-bottom: 6px;"><strong>⏱️ Dose Counting Rule:</strong> Count hours from the last dose. For a <strong>72-hour DOAC hold</strong> (ASRA neuraxial standard), strictly calculate 72 hours from the exact time of the last administered dose to the time of needle placement.</p>
-      <p><strong>Stimulator Trials:</strong> Agents held for a stimulator trial stay held until 24 hours after the trial leads are removed (warfarin: the evening of removal). Removing trial leads does not require a new hold.</p>
-    </div>
-
-    <table id="table2">
-      <thead>
-        <tr>
-          <th style="width: 22%;">Medication &amp; Class</th>
-          <th style="width: 17%;">Tier 3A (Intermediate)<br><small>&amp; Tier 2 Pathway B</small></th>
-          <th style="width: 19%;">Tier 3B (High Risk)</th>
-          <th style="width: 25%;">Pharmacokinetic &amp; Renal Nuances</th>
-          <th style="width: 17%;">Restart Post-Procedure<br><small>(Normal Neuro Check)</small></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Aspirin (ASA, Bayer, Ecotrin)</span><br><small>Irreversible COX-1 inhibitor</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
-          <td data-label="Tier 3B (High Risk)"><strong>Primary Prev:</strong> <span class="c-red">6 days</span><br><strong>Secondary Prev:</strong> <span class="c-green">Continue</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances"><strong>Secondary prevention</strong> = CAD, prior MI/PCI/CABG, CVA/TIA, PAD, or carotid disease. Document shared decision.</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">COX-2 Inhibitors</span><br><small>Celecoxib (Celebrex), Meloxicam ≤ 7.5mg</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-green">Continue</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Spares platelet COX-1 thromboxane A<sub>2</sub> synthesis. Meloxicam 15 mg daily loses COX-2 selectivity (treat as non-selective).</td>
-          <td data-label="Restart Post-Procedure">Not applicable</td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Non-Selective NSAIDs</span><br><small>Reversible COX-1/2 inhibitors</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
-          <td data-label="Tier 3B (High Risk)">
-            <strong>1d:</strong> Ibuprofen, Diclofenac, Ketorolac<br>
-            <strong>2d:</strong> Indomethacin, Etodolac<br>
-            <strong>4d:</strong> Naproxen, Meloxicam (15mg)<br>
-            <strong>6d:</strong> Nabumetone<br>
-            <strong>10d:</strong> Piroxicam, Oxaprozin
-          </td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Based on 5 elimination half-lives (ASRA). ASIPP permits continuation; this protocol holds at Tier 3B.</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Clopidogrel (Plavix)</span><br><small>Irreversible P2Y12 inhibitor</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">7 days</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">7 days</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">7d reflects ASRA (CHEST/ASIPP allow 5–6d). Exception for stimulator procedures: rare consideration of 5 days hold with normal platelet function testing (ASRA).</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong><br><small>(12h if high thrombotic risk)</small></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Prasugrel (Effient)</span><br><small>Irreversible P2Y12 inhibitor</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">7 days</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">7 days</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">7-day floor validated by RECOVERY study and ACC/AHA 2024.</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong><br><small>(12h if high thrombotic risk)</small></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Ticagrelor (Brilinta)</span><br><small>Reversible allosteric P2Y12i</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">5 days</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">5 days</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Reversible receptor kinetics (ASRA 5d; CHEST/AHA allow 3–5d).</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong><br><small>(12h if high thrombotic risk)</small></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Cilostazol (Pletal) / Dipyridamole (Persantine)</span><br><small>PDE3i / Aggrenox (ASA/Dipyridamole ER)</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">2 days (48 hours)</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">For <strong>Aggrenox</strong> post-CVA, substitute Aspirin 81 mg daily during hold.</td>
-          <td data-label="Restart Post-Procedure"><strong>12 hours</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Pentosan polysulfate (Elmiron)</span><br><small>Heparinoid</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">5 days</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">5 days</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Weak heparin-like anticoagulant properties.</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Warfarin (Coumadin, Jantoven)</span><br><small>Vitamin K epoxide reductase inhibitor</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">5 days standard</span> <small>(shorter hold acceptable only if confirmed day-of <strong>INR &lt; 1.5</strong>)</small>.</td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">5 days</span> &amp; day-of <strong>INR ≤ 1.2</strong> <small>(conservative protocol threshold)</small></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Universal INR Rules: Day-of INR required for 3A (&lt; 1.5) and 3B (≤ 1.2). INR ≤ 3.0 within the prior 7 days wherever warfarin is continued (Tier 1 &amp; Tier 2 Pathway A). Mechanical valves: see Section 3. If INR is above threshold, reschedule and notify prescriber.</td>
-          <td data-label="Restart Post-Procedure"><strong>Evening of procedure</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Xa DOACs (Treatment):</span><br><small>Apixaban (Eliquis), Rivaroxaban (Xarelto), Edoxaban (Savaysa)</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">72 hours</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">72 hours</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">72h reflects ASRA 5-half-life standard (PAUSE/CHEST/ASIPP describe ~2d / 60–68h holds, which may be considered in high thrombotic risk). Includes reduced AF doses.</td>
-          <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 24h <small>(12h if high thrombotic risk)</small><br><strong>Implants:</strong> 48h</td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Dabigatran (Pradaxa)</span><br><small>Direct Thrombin (IIa) Inhibitor</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><strong>CrCl ≥ 50:</strong> <span class="c-red">72h</span><br><strong>CrCl 30–49:</strong> <span class="c-red">120h (5d)</span></td>
-          <td data-label="Tier 3B (High Risk)"><strong>CrCl ≥ 50:</strong> <span class="c-red">72h</span><br><strong>CrCl 30–49:</strong> <span class="c-red">120h (5d)</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">~80% renal clearance; intervals reflect ASRA (PAUSE/ASIPP: 2d if CrCl ≥ 50, 3–4d if CrCl 30–49). CrCl &lt; 30 mL/min: defer unless a dabigatran level &lt; 30 ng/mL is confirmed.</td>
-          <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 24h <small>(12h if high thrombotic risk)</small><br><strong>Implants:</strong> 48h</td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Low-Dose VTE Prophylaxis DOACs</span><br><small>CrCl &gt; 30 &amp; Weight &gt; 60 kg</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><strong>Apixaban</strong> (2.5 BID): <span class="c-red">36h</span><br><strong>Rivaroxaban</strong> (10 QD): <span class="c-red">24h</span><br><strong>Dabigatran</strong> (220 QD): <span class="c-red">48h</span></td>
-          <td data-label="Tier 3B (High Risk)"><strong>Apixaban</strong> (2.5 BID): <span class="c-red">36h</span><br><strong>Rivaroxaban</strong> (10 QD): <span class="c-red">24h</span><br><strong>Dabigatran</strong> (220 QD): <span class="c-red">48h</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Applies strictly to labeled VTE prophylaxis (ASRA 2025 2-half-life intervals). AF patients require full 72-hour hold.</td>
-          <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 6h<br><strong>Implants:</strong> 24h</td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">LMWH — Therapeutic</span><br><small>Enoxaparin (Lovenox) 1 mg/kg BID or 1.5 mg/kg QD</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">24 hours</span><br><small>(48h if CrCl &lt; 30)</small></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">24 hours</span><br><small>(48h if CrCl &lt; 30)</small></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Applies to Tier 1 as well.</td>
-          <td data-label="Restart Post-Procedure"><strong>Injections:</strong> 24h<br><strong>Implants:</strong> 48h</td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">LMWH — Prophylactic</span><br><small>Enoxaparin (Lovenox) 40 mg QD or 30 mg BID</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-red">12 hours</span><br><small>(24h if CrCl &lt; 30)</small></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-red">12 hours</span><br><small>(24h if CrCl &lt; 30)</small></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Applies to Tier 1 as well.</td>
-          <td data-label="Restart Post-Procedure"><strong>12 hours</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Unfractionated Heparin (UFH)</span><br><small>IV &amp; Subcutaneous</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B">
-            <strong>IV:</strong> <span class="c-red">6h</span> + normal aPTT<br>
-            <strong>SC ≤ 5,000U BID/TID:</strong> <span class="c-red">6h</span><br>
-            <strong>SC 7,500–10,000U BID (≤ 20,000U/day):</strong> <span class="c-red">12h</span> + normal aPTT<br>
-            <strong>SC &gt; 10,000U per dose or &gt; 20,000U/day:</strong> <span class="c-red">24h</span> + normal aPTT
-          </td>
-          <td data-label="Tier 3B (High Risk)">Same as Tier 3A</td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">For Tier 1, hold IV or SC heparin for 6 hours. Verify platelet count if on UFH &gt; 4 days to screen for HIT.</td>
-          <td data-label="Restart Post-Procedure"><strong>Tier 1:</strong> 2h<br><strong>Tier 3 injections:</strong> 8h<br><strong>Implants:</strong> 24h</td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">Supplements &amp; Cannabis</span><br><small>Fish Oil, Vit E &gt; 400 IU, Garlic, Ginkgo, THC/CBD</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
-          <td data-label="Tier 3B (High Risk)"><strong>Supplements:</strong> <span class="c-red">6 days</span><br><strong>Cannabis:</strong> <span class="c-red">5 days</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Enforce strictly for Tier 3B implants.</td>
-          <td data-label="Restart Post-Procedure"><strong>24 hours</strong></td>
-        </tr>
-
-        <tr>
-          <td data-label="Medication &amp; Class"><span class="c-blue">SSRIs &amp; SNRIs</span><br><small>Fluoxetine, Sertraline, Duloxetine, Venlafaxine, etc.</small></td>
-          <td data-label="Tier 3A &amp; Tier 2 Pathway B"><span class="c-green">Continue</span></td>
-          <td data-label="Tier 3B (High Risk)"><span class="c-green">Continue</span></td>
-          <td data-label="Pharmacokinetic &amp; Renal Nuances">Record as a bleeding co-factor only when paired with NSAIDs or antiplatelets.</td>
-          <td data-label="Restart Post-Procedure">Not applicable</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- SECTION 3 -->
-    <div class="section-title">3. Essential Operational Rules (Self-Contained Governance)</div>
-
-    <div class="box-red">
-      <strong class="c-red" style="font-size: 14px;">🛑 1. Absolute "Do Not Hold / Defer Elective Procedure" Thrombotic Windows (ACC/AHA 2024, CHEST 2022, ASIPP 2024):</strong>
-      <ul>
-        <li><strong>Drug-Eluting Stent (DES):</strong> Within <strong>6 months</strong> (elective) or <strong>12 months</strong> (ACS, left main, or complex anatomy) <em>(ACC/AHA 2024)</em>.</li>
-        <li><strong>Bare-Metal Stent (BMS):</strong> Within <strong>30 days</strong> <em>(ACC/AHA 2024)</em>.</li>
-        <li><strong>Acute Coronary Syndrome (ACS) without stent:</strong> Within <strong>3 months</strong> <em>(per ASIPP 2024 Table 13 &amp; protocol safety rule; balloon angioplasty without stent requires ≥ 14 days per ACC/AHA 2024)</em>.</li>
-        <li><strong>Prior Stent Thrombosis:</strong> No P2Y12 interruption permitted without explicit Cardiology written agreement <em>(protocol safety rule)</em>.</li>
-        <li><strong>VTE or Stroke/TIA:</strong> Within <strong>3 months</strong> <em>(CHEST 2022 / ASIPP 2024)</em>.</li>
-        <li><strong>Mechanical Heart Valve, Left Ventricular Assist Device (LVAD), or Thromboembolism During a Prior Interruption:</strong> No practice-level hold; requires the treating cardiologist or hematologist. Extraspinal Tier 1 procedures (joints, soft tissue, peripheral nerve blocks) may proceed at an INR within the patient's documented target range; spinal Tier 1 and Tier 2 (Pathway A) procedures at INR ≤ 3.0.</li>
-        <li><strong>No Routine Heparin Bridging (BRIDGE, PAUSE):</strong> If the treating specialist requires bridging for a warfarin hold, defer the Tier 3 procedure or convert to a Tier 1 or Tier 2 option with warfarin continued.</li>
-      </ul>
-    </div>
-
-    <div class="box-blue">
-      <strong class="c-blue" style="font-size: 14px;">💉 2. Dual Therapy, Co-Factors &amp; Early Resumption Rules:</strong>
-      <ul>
-        <li><strong>Dual Therapy Rules:</strong>
-          <br>• <em>Aspirin (ASA) + 1 Anticoagulant/P2Y12i:</em> Continue Secondary Prevention Aspirin; manage the second drug per the procedure's Risk Tier.
-          <br>• <em>Two Non-Aspirin Agents (e.g., Apixaban + Clopidogrel):</em> <strong>Tier 1 (Extraspinal):</strong> May continue both with informed consent. <strong>Tier 2 (L3–S1 TFESI / Cervical Facet):</strong> Must hold at least one agent (prescriber designates which to hold) per Tier 3A intervals. <strong>Tier 3A (Intermediate):</strong> Upgrade to <strong>Tier 3B (High Risk)</strong> management.
-        </li>
-        <li><strong>Bleeding Co-Factors (Tier-Upgrading Rule):</strong> Presence of <strong>thrombocytopenia (Platelets &lt; 100 × 10<sup>9</sup>/L)</strong>, advanced cirrhosis/coagulopathy, ESRD/dialysis, or concurrent SSRI/SNRI + antiplatelet/NSAID therapy upgrades a procedure by one risk tier (Tier 1 → Tier 2; Tier 2 → Tier 3A; Tier 3A → Tier 3B). Advanced age alone is recorded but does not mandate a tier upgrade.</li>
-        <li><strong>High Thrombotic Risk — Early 12-Hour Resumption (ASIPP 2024 / ACC Consensus):</strong> Standard resumption for non-implant injections is 24 hours. However, in patients with elevated thrombotic risk who are cleared for a hold (e.g., CHA<sub>2</sub>DS<sub>2</sub>-VASc ≥ 5, coronary stent beyond its mandatory window, VTE 3–12 months ago), P2Y12 inhibitors or DOACs may be resumed at <strong>12 hours post-procedure</strong> once a normal neurologic check is documented (maintain 48-hour hold after implants).</li>
-      </ul>
-    </div>
-
-    <!-- EXTERNAL VALIDATION PANEL -->
-    <div class="section-title">External Validation Panel</div>
-    <p style="font-size: 13px; margin-bottom: 12px; padding-left: 14px;"><em>Pending formal review. (e.g., Cardiovascular Safety Review: [Reviewer Name], MD, Interventional Cardiology)</em></p>
-
-    <!-- REFERENCES SECTION -->
-    <div class="section-title">References</div>
-    <ul style="font-size: 12px; color: var(--text-muted);">
-      <li>Manchikanti L, Sanapati MR, Nampiaparampil D, et al. Perioperative management of antiplatelet and anticoagulant therapy in patients undergoing interventional techniques: 2024 updated guidelines from the American Society of Interventional Pain Physicians (ASIPP). <em>Pain Physician</em> 2024;27:S1-S94.</li>
-      <li>Narouze S, Benzon HT, Provenzano D, et al. Interventional spine and pain procedures in patients on antiplatelet and anticoagulant medications (second edition): guidelines from the American Society of Regional Anesthesia and Pain Medicine, the European Society of Regional Anaesthesia and Pain Therapy, the American Academy of Pain Medicine, the International Neuromodulation Society, the North American Neuromodulation Society, and the World Institute of Pain. <em>Reg Anesth Pain Med</em> 2018;43:225-262.</li>
-      <li>Kopp SL, Vandermeulen E, McBane RD, et al. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine evidence-based guidelines (fifth edition). <em>Reg Anesth Pain Med</em> 2025.</li>
-      <li>Douketis JD, Spyropoulos AC, Murad MH, et al. Perioperative management of antithrombotic therapy: an American College of Chest Physicians clinical practice guideline. <em>Chest</em> 2022;162:e207-e243.</li>
-      <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM guideline for perioperative cardiovascular management for noncardiac surgery. <em>Circulation</em> 2024;150:e351-e442.</li>
-      <li>Smith C, Miller DC, Saffarian M, McCormick ZL, et al. FactFinders for patient safety: antithrombotics and interventional pain procedures, lumbar transforaminal epidural steroid injections and lumbar medial branch radiofrequency neurotomy. <em>Interv Pain Med</em> 2021;1:100008.</li>
-      <li>Lee H, Saffarian M, Babaria V, McCormick ZL. FactFinders for patient safety: anticoagulant and antiplatelet agents and cervical medial branch procedures. <em>Interv Pain Med</em> 2022;1:100090.</li>
-      <li>Holder EK, Lee H, Raghunandan A, et al. FactFinders for patient safety: minimizing risks with cervical epidural injections. <em>Interv Pain Med</em> 2024;3:100430.</li>
-      <li>Endres S, Shufelt A, Bogduk N. The risks of continuing or discontinuing anticoagulants for patients undergoing common interventional pain procedures. <em>Pain Med</em> 2017;18:403-409.</li>
-      <li>Endres S, Hefti K, Schlimgen E, Bogduk N. Update of a study of not ceasing anticoagulants for patients undergoing injection procedures for spinal pain. <em>Pain Med</em> 2020;21:918-921.</li>
-      <li>Douketis JD, Spyropoulos AC, Duncan J, et al. Perioperative management of patients with atrial fibrillation receiving a direct oral anticoagulant (PAUSE). <em>JAMA Intern Med</em> 2019;179:1469-1478.</li>
-      <li>Douketis JD, Spyropoulos AC, Kaatz S, et al. Perioperative bridging anticoagulation in patients with atrial fibrillation (BRIDGE). <em>N Engl J Med</em> 2015;373:823-833.</li>
-      <li>Price MJ, Walder JS, Baker BA, et al. Recovery of platelet function after discontinuation of prasugrel or clopidogrel maintenance dosing in aspirin-treated patients with stable coronary disease: the RECOVERY trial. <em>J Am Coll Cardiol</em> 2012;59:2338-2343.</li>
-      <li>White RH, McKittrick T, Hutchinson R, Twitchell J. Temporary discontinuation of warfarin therapy: changes in the international normalized ratio. <em>Ann Intern Med</em> 1995;122:40-42.</li>
-    </ul>
-
+    <footer class="disclaimer-footer">
+      Clinical Decision Support Tool implementing the Hassassian–Patel (2026) Periprocedural Antithrombotic Protocol. Intended for licensed clinicians; individualized physician judgment and prescribing specialist coordination remain paramount.
+    </footer>
   </div>
 
   <script>
-    function clearHighlights() {
-      const root = document.getElementById('exportContent');
+    // =========================================================================
+    // 1. PROCEDURE CATALOG (100% Faithful to Hassassian-Patel 2026 Table 1)
+    // =========================================================================
+    const PROCEDURES = [
+      // TIER 1: LOW RISK
+      { id: 't1_tl_facet', name: 'Thoracic / Lumbar Facet IA, MBB, or RFA', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Concordant: ASIPP 2024 & ASRA 2018.' },
+      { id: 't1_sij', name: 'Sacroiliac Joint (SIJ) IA, Sacral Lateral Branch Block, or RFA', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Posterior spine / SIJ complex.' },
+      { id: 't1_msk', name: 'Peripheral MSK: Large/Small Joints, Bursa, Tendons, Trigger Points (incl. Piriformis)', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Extraspinal superficial procedure.' },
+      { id: 't1_pnb', name: 'Peripheral Nerve Blocks (Occipital, Genicular, Suprascapular, Trigeminal Branches)', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Extraspinal peripheral nerve block.' },
+      { id: 't1_ext_pns', name: 'Extremity PNS Trial / Implant / Removal', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'Superficial extremity neuromodulation.' },
+      { id: 't1_pump_refill', name: 'Intrathecal Pump Refill', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Superficial reservoir access.' },
+      { id: 't1_pocket_rev', name: 'Pocket-Only IPG / Pump Revision or Generator Replacement', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'Pocket-only superficial revision.' },
+      { id: 't1_ganglion_impar', name: 'Ganglion Impar Block', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Low risk tier per protocol.' },
+      { id: 't1_spg_topical', name: 'Transnasal (Topical) SPG Block', group: 'TIER 1: Low Risk', baseTier: '1', anatomy: 'extraspinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Non-needle topical approach.' },
+
+      // TIER 2: CONDITIONAL
+      { id: 't2_lumbar_tfesi', name: 'Lumbar Transforaminal ESI (TFESI) at L3, L4, L5, or S1', group: 'TIER 2: Conditional (Physician Discretion)', baseTier: '2', anatomy: 'spinal', isLumbarTfesi: true, isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'ASIPP 2024 and ASRA 2018 differ by one risk level. Default Pathway A unless trigger applies.' },
+      { id: 't2_cerv_facet', name: 'Cervical Facet IA or Cervical MBB (Fine-Gauge 22G–25G)', group: 'TIER 2: Conditional (Physician Discretion)', baseTier: '2', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Fine-gauge needle (22G–25G). Default Pathway A unless trigger applies.' },
+      { id: 't2_lumbar_pns_temp', name: 'Lumbar Medial Branch PNS — Percutaneous Temporary Trial Leads (e.g., SPRINT)', group: 'TIER 2: Conditional (Physician Discretion)', baseTier: '2', anatomy: 'spinal', isImplant: false, isStimTrial: true, isTrialRemoval: false, note: 'Percutaneous temporary leads only. Default Pathway A unless trigger applies.' },
+
+      // TIER 3A: INTERMEDIATE
+      { id: 't3a_caudal', name: 'Caudal ESI or Catheter-Based Caudal Adhesiolysis', group: 'TIER 3A: Intermediate Risk', baseTier: '3A', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Low canal access below conus.' },
+      { id: 't3a_l5s1_ilesi', name: 'L5–S1 Interlaminar ESI (or L5–S1 Epidural Blood Patch)', group: 'TIER 3A: Intermediate Risk', baseTier: '3A', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Low canal access at L5–S1.' },
+      { id: 't3a_rostral_tfesi', name: 'Upper Lumbar (L1–L2), Thoracic, or Cervical TFESI', group: 'TIER 3A: Intermediate Risk', baseTier: '3A', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Rostral foramina / radiculomedullary artery zone.' },
+      { id: 't3a_cerv_rfa', name: 'Cervical Medial Branch RFA', group: 'TIER 3A: Intermediate Risk', baseTier: '3A', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Protocol upgrade from ASIPP Low to align with ASRA Intermediate (18G–20G cannula, multi-pass).' },
+      { id: 't3a_lumbar_pns_perm', name: 'Lumbar Medial Branch PNS Permanent Implant (e.g., ReActiv8)', group: 'TIER 3A: Intermediate Risk', baseTier: '3A', anatomy: 'spinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'Permanent IPG implant; 48h DOAC/LMWH post-implant restart applies.' },
+
+      // TIER 3B: HIGH RISK
+      { id: 't3b_rostral_ilesi', name: 'Rostral Interlaminar ESI: Lumbar L4–5 & Rostral, Thoracic, or Cervical ILESI (or EBP)', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Rostral spinal canal — high risk for cord compression.' },
+      { id: 't3b_sympathetic', name: 'Sympathetic & Deep Plexus Blocks (Stellate, Thoracic, Splanchnic, Celiac, Lumbar Symp, Hypogastric, Lumbar Plexus)', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'deep', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Non-compressible deep vascular/plexus space.' },
+      { id: 't3b_cranial', name: 'Deep Cranial Blocks (Trigeminal/Gasserian Ganglion, Needle-Approach SPG, Cranial Nerve Stim)', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'deep', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'Deep intracranial/pterygopalatine vascular zone.' },
+      { id: 't3b_intradiscal', name: 'Intradiscal Procedures or Interlaminar / Transforaminal Percutaneous Adhesiolysis', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: false, note: 'High-risk intradiscal or percutaneous adhesiolysis.' },
+      { id: 't3b_scs_trial', name: 'SCS / DRG Percutaneous Trial (Placement)', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: false, isStimTrial: true, isTrialRemoval: false, note: 'Held agents remain held until 24h after trial lead removal (Warfarin: evening of removal).' },
+      { id: 't3b_scs_trial_removal', name: 'SCS / DRG Trial Lead Removal Only', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: false, isStimTrial: false, isTrialRemoval: true, note: 'Removing trial leads does not require a new hold; agents held during trial resume 24h post-removal (Warfarin: evening of removal).' },
+      { id: 't3b_scs_implant', name: 'SCS / DRG Permanent Implant, Permanent Lead Revision, or Permanent Lead Removal', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'Surgical neuraxial implant; enforce supplements/cannabis holds strictly and 48h DOAC/LMWH restart.' },
+      { id: 't3b_it_pump', name: 'Intrathecal Pump Implant / Catheter Revision', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'Surgical intrathecal implant.' },
+      { id: 't3b_spine_surg', name: 'Minimally Invasive Spine Interventions (MILD, Intracept, Vertebral Augmentation, Fusion, Interspinous Spacer)', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'High-risk surgical / bony spine intervention.' },
+      { id: 't3b_cerv_thor_pns', name: 'Cervical / Thoracic PNS Implant or Trial', group: 'TIER 3B: High Risk', baseTier: '3B', anatomy: 'spinal', isImplant: true, isStimTrial: false, isTrialRemoval: false, note: 'High-risk cervical/thoracic neuromodulation.' }
+    ];
+
+    const TIER_ORDER = ['1', '2', '3A', '3B'];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function upgradeTierOnce(tier) {
+      const idx = TIER_ORDER.indexOf(tier);
+      if (idx === -1 || idx >= TIER_ORDER.length - 1) return '3B';
+      return TIER_ORDER[idx + 1];
+    }
+
+    function tierLabel(tier, pathway) {
+      if (tier === '1') return 'TIER 1: Low Risk';
+      if (tier === '2') return pathway === 'B' ? 'TIER 2 → Pathway B (Tier 3A Hold)' : 'TIER 2: Conditional (Pathway A)';
+      if (tier === '3A') return 'TIER 3A: Intermediate Risk';
+      return 'TIER 3B: High Risk';
+    }
+
+    function tierBadgeClass(tier, pathway) {
+      if (tier === '1') return 'b-green';
+      if (tier === '2') return pathway === 'B' ? 'b-orange' : 'b-gold';
+      if (tier === '3A') return 'b-orange';
+      return 'b-red';
+    }
+
+    // =========================================================================
+    // 2. UI HELPERS
+    // =========================================================================
+    function populateProcedures(filterText = '') {
+      const sel = document.getElementById('procedureSelect');
+      const currentVal = sel.value;
+      sel.innerHTML = '';
+
+      const q = filterText.trim().toLowerCase();
+      const groups = {};
+      PROCEDURES.forEach(p => {
+        if (q && !p.name.toLowerCase().includes(q) && !p.group.toLowerCase().includes(q) && !p.note.toLowerCase().includes(q)) return;
+        if (!groups[p.group]) groups[p.group] = [];
+        groups[p.group].push(p);
+      });
+
+      const groupNames = Object.keys(groups);
+      if (groupNames.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '-- No matching procedures --';
+        sel.appendChild(opt);
+      } else {
+        groupNames.forEach(g => {
+          const og = document.createElement('optgroup');
+          og.label = g;
+          groups[g].forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.name;
+            og.appendChild(opt);
+          });
+          sel.appendChild(og);
+        });
+        if (currentVal && [...sel.options].some(o => o.value === currentVal)) {
+          sel.value = currentVal;
+        }
+      }
+      onProcedureChange();
+    }
+
+    function filterProcedureDropdown() {
+      populateProcedures(document.getElementById('procSearch').value);
+    }
+
+    function onProcedureChange() {
+      const proc = PROCEDURES.find(p => p.id === document.getElementById('procedureSelect').value);
+      const badge = document.getElementById('procTierBadge');
+      const techArea = document.getElementById('techModifiersArea');
+      const tfesiCtrl = document.getElementById('tier2LumbarTfesiControls');
+      const stenCtrl = document.getElementById('tier2StenosisControl');
+      const overCtrl = document.getElementById('tier2OverrideControl');
+
+      if (!proc) {
+        badge.className = 'badge b-slate';
+        badge.textContent = 'Select Procedure';
+        techArea.style.display = 'none';
+        evaluateCase();
+        return;
+      }
+
+      badge.className = 'badge ' + tierBadgeClass(proc.baseTier, 'A');
+      badge.textContent = 'Baseline ' + (proc.baseTier === '1' ? 'Tier 1' : proc.baseTier === '2' ? 'Tier 2' : 'Tier ' + proc.baseTier);
+
+      if (proc.baseTier === '2') {
+        techArea.style.display = 'block';
+        tfesiCtrl.style.display = proc.isLumbarTfesi ? 'block' : 'none';
+        stenCtrl.style.display = 'block';
+        overCtrl.style.display = 'block';
+      } else {
+        techArea.style.display = 'none';
+        document.getElementById('chk_needle22').checked = false;
+        document.getElementById('chk_stenosis').checked = false;
+        document.querySelector('input[name="tier2Override"][value="auto"]').checked = true;
+      }
+
+      evaluateCase();
+    }
+
+    function toggleSubConfig(key) {
+      const cb = document.getElementById('med_' + key);
+      const sub = document.getElementById('sub_' + key);
+      if (sub) sub.style.display = cb.checked ? 'block' : 'none';
+    }
+
+    function syncCheckStyles() {
+      document.querySelectorAll('.check-item').forEach(lbl => {
+        const inp = lbl.querySelector('input[type="checkbox"]');
+        if (!inp) return;
+        const isDanger = inp.id.startsWith('hs_');
+        lbl.classList.toggle('checked', inp.checked && !isDanger);
+        lbl.classList.toggle('danger-checked', inp.checked && isDanger);
+      });
+    }
+
+    function toggleReferenceDrawer() {
+      const drawer = document.getElementById('refDrawer');
+      drawer.open = !drawer.open;
+      if (drawer.open) {
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    document.getElementById('refDrawer').addEventListener('toggle', function() {
+      document.getElementById('drawerHint').textContent = this.open ? 'Click to Collapse ▲' : 'Click to Expand ▼';
+    });
+
+    function resetAll() {
+      document.getElementById('procSearch').value = '';
+      document.getElementById('procedureSelect').value = '';
+      populateProcedures('');
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      ['asa','dipyridamole','apixaban','rivaroxaban','dabigatran','lmwh','ufh','nsaid'].forEach(k => {
+        const sub = document.getElementById('sub_' + k);
+        if (sub) sub.style.display = 'none';
+      });
+      document.querySelector('input[name="asaInd"][value="secondary"]').checked = true;
+      document.querySelector('input[name="dipyrType"][value="aggrenox"]').checked = true;
+      document.querySelector('input[name="apixDose"][value="tx"]').checked = true;
+      document.querySelector('input[name="rivaDose"][value="tx"]').checked = true;
+      document.querySelector('input[name="dabiDose"][value="tx"]').checked = true;
+      document.querySelector('input[name="lmwhDose"][value="proph"]').checked = true;
+      document.getElementById('ufhRegimen').value = 'iv';
+      document.getElementById('nsaidAgent').value = '1';
+      document.getElementById('renalSelect').value = 'gte50';
+      document.getElementById('labInr').value = '';
+      document.getElementById('labPlt').value = '';
+      document.querySelector('input[name="thrombRisk"][value="standard"]').checked = true;
+      document.querySelector('input[name="tier2Override"][value="auto"]').checked = true;
+      document.getElementById('overrideReason').value = '';
+      document.getElementById('overrideReason').style.display = 'none';
+      evaluateCase();
+    }
+
+    // =========================================================================
+    // 3. CORE CLINICAL DECISION ENGINE
+    // =========================================================================
+    function getRadio(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : null;
+    }
+
+    function evaluateCase() {
+      syncCheckStyles();
+
+      const proc = PROCEDURES.find(p => p.id === document.getElementById('procedureSelect').value);
+      const out = document.getElementById('outputContainer');
+      if (!proc) {
+        out.innerHTML = `<div class="panel-card"><div class="empty-state">Select a procedure on the left to generate clinical guidance.</div></div>`;
+        return;
+      }
+
+      // Override reason visibility
+      const tier2Override = getRadio('tier2Override') || 'auto';
+      const overrideReasonInput = document.getElementById('overrideReason');
+      if (proc.baseTier === '2') {
+        overrideReasonInput.style.display = (tier2Override === 'auto') ? 'none' : 'block';
+      }
+
+      // Gather selected medications
+      const meds = {
+        asa: document.getElementById('med_asa').checked,
+        asaInd: getRadio('asaInd'),
+        clopidogrel: document.getElementById('med_clopidogrel').checked,
+        prasugrel: document.getElementById('med_prasugrel').checked,
+        ticagrelor: document.getElementById('med_ticagrelor').checked,
+        cilostazol: document.getElementById('med_cilostazol').checked,
+        dipyridamole: document.getElementById('med_dipyridamole').checked,
+        dipyrType: getRadio('dipyrType'),
+        apixaban: document.getElementById('med_apixaban').checked,
+        apixDose: getRadio('apixDose'),
+        rivaroxaban: document.getElementById('med_rivaroxaban').checked,
+        rivaDose: getRadio('rivaDose'),
+        edoxaban: document.getElementById('med_edoxaban').checked,
+        dabigatran: document.getElementById('med_dabigatran').checked,
+        dabiDose: getRadio('dabiDose'),
+        warfarin: document.getElementById('med_warfarin').checked,
+        lmwh: document.getElementById('med_lmwh').checked,
+        lmwhDose: getRadio('lmwhDose'),
+        ufh: document.getElementById('med_ufh').checked,
+        ufhRegimen: document.getElementById('ufhRegimen').value,
+        ufhOver4Days: document.getElementById('ufhOver4Days').checked,
+        elmiron: document.getElementById('med_elmiron').checked,
+        cox2: document.getElementById('med_cox2').checked,
+        nsaid: document.getElementById('med_nsaid').checked,
+        nsaidDays: document.getElementById('nsaidAgent').value,
+        nsaidLabel: document.getElementById('nsaidAgent').options[document.getElementById('nsaidAgent').selectedIndex].text.split(' (')[0],
+        ssri: document.getElementById('med_ssri').checked,
+        supplements: document.getElementById('med_supplements').checked,
+        cannabis: document.getElementById('med_cannabis').checked
+      };
+
+      const selectedMedKeys = ['asa','clopidogrel','prasugrel','ticagrelor','cilostazol','dipyridamole','apixaban','rivaroxaban','edoxaban','dabigatran','warfarin','lmwh','ufh','elmiron','cox2','nsaid','ssri','supplements','cannabis'].filter(k => meds[k]);
+      const medCountBadge = document.getElementById('medCountBadge');
+      medCountBadge.textContent = selectedMedKeys.length + ' Selected';
+      medCountBadge.className = 'badge ' + (selectedMedKeys.length > 0 ? 'b-blue' : 'b-slate');
+
+      // Coexisting conditions & Labs
+      const renal = document.getElementById('renalSelect').value; // gte50, 30to49, lt30, esrd
+      const crclLt30 = (renal === 'lt30' || renal === 'esrd');
+      const isEsrd = (renal === 'esrd');
+      const labInrVal = document.getElementById('labInr').value.trim();
+      const labInr = labInrVal !== '' ? parseFloat(labInrVal) : null;
+      const labPltVal = document.getElementById('labPlt').value.trim();
+      const labPlt = labPltVal !== '' ? parseFloat(labPltVal) : null;
+
+      const cfPlt = document.getElementById('cf_plt').checked || (labPlt !== null && !isNaN(labPlt) && labPlt < 100);
+      const cfLiver = document.getElementById('cf_liver').checked;
+      const cfWtLe60 = document.getElementById('cf_wt').checked;
+      const cfAge = document.getElementById('cf_age').checked;
+      const highThrombRisk = (getRadio('thrombRisk') === 'high');
+
+      // Detect SSRI/SNRI + antiplatelet or NSAID co-factor
+      const hasAntiplateletOrNsaid = meds.asa || meds.clopidogrel || meds.prasugrel || meds.ticagrelor || meds.cilostazol || meds.dipyridamole || meds.nsaid || meds.cox2;
+      const ssriCofactor = meds.ssri && hasAntiplateletOrNsaid;
+
+      // Count Non-Aspirin Antithrombotic Agents (for Dual Non-Aspirin Rule)
+      const nonAspirinAgents = [];
+      if (meds.clopidogrel) nonAspirinAgents.push('Clopidogrel');
+      if (meds.prasugrel) nonAspirinAgents.push('Prasugrel');
+      if (meds.ticagrelor) nonAspirinAgents.push('Ticagrelor');
+      if (meds.cilostazol) nonAspirinAgents.push('Cilostazol');
+      if (meds.dipyridamole) nonAspirinAgents.push(meds.dipyrType === 'aggrenox' ? 'Aggrenox' : 'Dipyridamole');
+      if (meds.apixaban) nonAspirinAgents.push('Apixaban');
+      if (meds.rivaroxaban) nonAspirinAgents.push('Rivaroxaban');
+      if (meds.edoxaban) nonAspirinAgents.push('Edoxaban');
+      if (meds.dabigatran) nonAspirinAgents.push('Dabigatran');
+      if (meds.warfarin) nonAspirinAgents.push('Warfarin');
+      if (meds.lmwh && meds.lmwhDose === 'tx') nonAspirinAgents.push('Therapeutic LMWH');
+      if (meds.ufh && meds.ufhRegimen !== 'sc_low') nonAspirinAgents.push('Therapeutic/High-Dose UFH');
+      if (meds.elmiron) nonAspirinAgents.push('Pentosan (Elmiron)');
+
+      const hasDualNonAspirin = nonAspirinAgents.length >= 2;
+      const hasP2Y12 = meds.clopidogrel || meds.prasugrel || meds.ticagrelor;
+      const hasAnticoag = meds.apixaban || meds.rivaroxaban || meds.edoxaban || meds.dabigatran || meds.warfarin || meds.lmwh || meds.ufh;
+
+      // Bleeding Co-Factors list (Tier-Upgrading Rule: Section 3)
+      const bleedingCofactors = [];
+      if (cfPlt) bleedingCofactors.push('Thrombocytopenia (Platelets < 100 × 10⁹/L)');
+      if (cfLiver) bleedingCofactors.push('Advanced cirrhosis / coagulopathy');
+      if (isEsrd) bleedingCofactors.push('ESRD / dialysis');
+      if (ssriCofactor) bleedingCofactors.push('Concurrent SSRI/SNRI + NSAID/antiplatelet');
+
+      const cofactorBadge = document.getElementById('cofactorBadge');
+      if (bleedingCofactors.length > 0) {
+        cofactorBadge.textContent = bleedingCofactors.length + ' Tier-Upgrading Co-Factor(s)';
+        cofactorBadge.className = 'badge b-orange';
+      } else if (crclLt30 || renal === '30to49') {
+        cofactorBadge.textContent = 'Renal Adjustment Active';
+        cofactorBadge.className = 'badge b-gold';
+      } else {
+        cofactorBadge.textContent = 'Standard';
+        cofactorBadge.className = 'badge b-slate';
+      }
+
+      // Hard-Stop Thrombotic Windows
+      const hs = {
+        des: document.getElementById('hs_des').checked,
+        bms: document.getElementById('hs_bms').checked,
+        acs: document.getElementById('hs_acs').checked,
+        stentThromb: document.getElementById('hs_stent_thromb').checked,
+        vteStroke: document.getElementById('hs_vte_stroke').checked,
+        mechValve: document.getElementById('hs_mech_valve').checked,
+        bridge: document.getElementById('hs_bridge').checked
+      };
+      const activeHardStopsCount = Object.values(hs).filter(Boolean).length;
+      const hsBadge = document.getElementById('hardStopBadge');
+      hsBadge.textContent = activeHardStopsCount > 0 ? activeHardStopsCount + ' Active Window(s)' : 'None Active';
+      hsBadge.className = 'badge ' + (activeHardStopsCount > 0 ? 'b-red' : 'b-green');
+
+      // =====================================================================
+      // 4. DETERMINE EFFECTIVE RISK TIER & PATHWAY
+      // =====================================================================
+      let effTier = proc.baseTier;
+      let tier2Pathway = (proc.baseTier === '2') ? 'A' : null;
+      const upgradeReasons = [];
+
+      // Step A: Tier 2 Anatomical / Technical Modifiers
+      const needle22 = proc.isLumbarTfesi && document.getElementById('chk_needle22').checked;
+      const stenosis = (proc.baseTier === '2') && document.getElementById('chk_stenosis').checked;
+      const tier2AutoTriggers = [];
+      if (needle22) tier2AutoTriggers.push('Needle gauge ≥ 22G for Lumbar TFESI');
+      if (stenosis) tier2AutoTriggers.push('Severe central or foraminal stenosis at target level');
+      if (proc.baseTier === '2' && crclLt30 && !isEsrd) {
+        tier2AutoTriggers.push('Advanced renal disease (CrCl < 30 mL/min)');
+      }
+
+      // Step B: Bleeding Co-Factors (Upgrades by 1 tier: 1→2, 2→3A, 3A→3B)
+      if (bleedingCofactors.length > 0) {
+        const prev = effTier;
+        effTier = upgradeTierOnce(effTier);
+        if (prev === '1') {
+          tier2Pathway = 'A';
+          upgradeReasons.push(`Upgraded Tier 1 → Tier 2 due to bleeding co-factor(s): ${bleedingCofactors.join('; ')}.`);
+        } else if (prev === '2') {
+          tier2Pathway = 'B';
+          upgradeReasons.push(`Upgraded Tier 2 → Tier 3A (Pathway B) due to bleeding co-factor(s): ${bleedingCofactors.join('; ')}.`);
+        } else if (prev === '3A') {
+          upgradeReasons.push(`Upgraded Tier 3A → Tier 3B due to bleeding co-factor(s): ${bleedingCofactors.join('; ')}.`);
+        } else {
+          upgradeReasons.push(`Bleeding co-factor(s) present in Tier 3B (maximum tier): ${bleedingCofactors.join('; ')}. Exercise heightened caution.`);
+        }
+      }
+
+      // Apply Tier 2 anatomical/technical triggers if still Tier 2
+      if (effTier === '2' && tier2AutoTriggers.length > 0) {
+        tier2Pathway = 'B';
+        effTier = '3A';
+        upgradeReasons.push(`Upgraded Tier 2 → Tier 3A (Pathway B) due to: ${tier2AutoTriggers.join('; ')}.`);
+      }
+
+      // Step C: Dual Non-Aspirin Therapy Rule (Section 3)
+      // Tier 3A + two non-aspirin agents -> Upgrade to Tier 3B!
+      // Tier 2 + two non-aspirin agents -> Does NOT require full Tier 3A hold; hold at least one agent per Section 3 to proceed under Pathway A.
+      let dualNonAspirinNote = null;
+      if (hasDualNonAspirin) {
+        if (effTier === '3A') {
+          effTier = '3B';
+          upgradeReasons.push(`Upgraded Tier 3A → Tier 3B due to dual non-aspirin antithrombotic therapy (${nonAspirinAgents.join(' + ')}).`);
+        } else if (effTier === '2' && tier2Pathway === 'A') {
+          dualNonAspirinNote = `Dual Non-Aspirin Therapy (${nonAspirinAgents.join(' + ')}) in Tier 2: Must HOLD at least one agent (prescriber designates which to hold) per Tier 3A intervals to proceed under Pathway A. Does not require a full Tier 3A hold of both agents unless another trigger applies.`;
+        } else if (effTier === '1') {
+          if (proc.anatomy === 'extraspinal') {
+            dualNonAspirinNote = `Dual Non-Aspirin Therapy (${nonAspirinAgents.join(' + ')}) in Extraspinal Tier 1: May continue both with informed consent (standard heparin holds still apply if LMWH/UFH included).`;
+          } else {
+            dualNonAspirinNote = `Dual Non-Aspirin Therapy (${nonAspirinAgents.join(' + ')}) in Posterior Spine Tier 1: Confirm whether both agents are necessary; informed consent required (standard heparin holds still apply).`;
+          }
+        }
+      }
+
+      // Step D: Manual Physician Override for Baseline Tier 2
+      if (proc.baseTier === '2' && tier2Override !== 'auto') {
+        const reasonTxt = overrideReasonInput.value.trim() || 'No written rationale entered yet';
+        if (tier2Override === 'forceA') {
+          effTier = '2';
+          tier2Pathway = 'A';
+          upgradeReasons.push(`Physician Override → Forced Tier 2 Pathway A (Continue). Recorded reason: "${reasonTxt}".`);
+        } else if (tier2Override === 'forceB') {
+          if (effTier === '1' || effTier === '2') {
+            effTier = '3A';
+            tier2Pathway = 'B';
+            upgradeReasons.push(`Physician Override → Forced Tier 2 Pathway B (Tier 3A Hold). Recorded reason: "${reasonTxt}".`);
+          } else {
+            upgradeReasons.push(`Physician Override → Force Pathway B requested, but higher automatic risk tier (Tier ${effTier}) is preserved for safety. Recorded reason: "${reasonTxt}".`);
+          }
+        }
+      }
+
+      // Effective management tier for drug lookup: '1', '2A', '3A', '3B'
+      const mgmtTier = (effTier === '2') ? (tier2Pathway === 'B' ? '3A' : '2A') : effTier;
+      const requiresHoldTier = (mgmtTier === '3A' || mgmtTier === '3B');
+
+      // =====================================================================
+      // 5. EVALUATE MEDICATION-BY-MEDICATION ACTIONS
+      // =====================================================================
+      const medCards = [];
+      const mandatoryChecks = [];
+      let anyAntithromboticHeld = false;
+      let anyP2Y12Held = false;
+      let asaHeld = false;
+      let anyAnticoagHeld = false;
+      let warfarinHeld = false;
+      let dabigatranDefer = false;
+
+      // Helper for stimulator trial restart override
+      function applyTrialRestart(defaultRestart, isWarfarin = false) {
+        if (proc.isTrialRemoval) {
+          return isWarfarin
+            ? 'Evening of trial lead removal (normal neuro check)'
+            : '24 hours after trial lead removal (normal neuro check)';
+        }
+        if (proc.isStimTrial) {
+          return isWarfarin
+            ? 'Remain held throughout trial; resume evening of trial lead removal'
+            : 'Remain held throughout trial; resume 24 hours after trial lead removal';
+        }
+        return defaultRestart;
+      }
+
+      // 1. Aspirin
+      if (meds.asa) {
+        const isPrimary = meds.asaInd === 'primary';
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: `Aspirin (ASA) — ${isPrimary ? 'Primary' : 'Secondary'} Prevention`,
+            action: isPrimary ? 'CONDITIONAL' : 'CONTINUE',
+            actionClass: isPrimary ? 'act-cond' : 'act-cont',
+            hold: isPrimary ? 'No new hold for lead removal (remains held if held for trial)' : 'Continue (no interruption)',
+            restart: isPrimary ? '24 hours after trial lead removal' : 'Not applicable',
+            note: 'Trial lead removal does not require a new hold.'
+          });
+        } else if (mgmtTier === '3B' && isPrimary) {
+          anyAntithromboticHeld = true;
+          asaHeld = true;
+          medCards.push({
+            name: 'Aspirin (ASA) — Primary Prevention',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '6 days prior to procedure',
+            restart: applyTrialRestart('24 hours post-procedure (normal neuro check)'),
+            note: 'Primary prevention ASA is held 6 days in Tier 3B. Confirm patient truly has no CAD, prior MI/PCI/CABG, CVA/TIA, PAD, or carotid disease.'
+          });
+        } else {
+          medCards.push({
+            name: `Aspirin (ASA) — ${isPrimary ? 'Primary' : 'Secondary'} Prevention`,
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: 'Continue (no interruption)',
+            restart: 'Not applicable',
+            note: mgmtTier === '3B'
+              ? 'Secondary prevention (CAD, MI/PCI/CABG, CVA/TIA, PAD, carotid disease) is continued in Tier 3B. Document shared decision.'
+              : `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 2. Clopidogrel
+      if (meds.clopidogrel) {
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Clopidogrel (Plavix)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Agents held for a stimulator trial stay held until 24h after trial leads are removed.'
+          });
+        } else if (requiresHoldTier) {
+          anyAntithromboticHeld = true;
+          anyP2Y12Held = true;
+          medCards.push({
+            name: 'Clopidogrel (Plavix)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '7 days prior to procedure',
+            restart: applyTrialRestart(highThrombRisk && !proc.isImplant ? '12 hours post-procedure (high thrombotic risk; normal neuro check)' : '24 hours post-procedure (normal neuro check)'),
+            note: '7-day hold reflects ASRA standard (CHEST/ASIPP allow 5–6 d).'
+          });
+        } else {
+          medCards.push({
+            name: 'Clopidogrel (Plavix)',
+            action: (mgmtTier === '2A' && hasDualNonAspirin) ? 'CONDITIONAL' : 'CONTINUE',
+            actionClass: (mgmtTier === '2A' && hasDualNonAspirin) ? 'act-cond' : 'act-cont',
+            hold: (mgmtTier === '2A' && hasDualNonAspirin) ? 'Continue ONLY if the other non-aspirin agent is held (otherwise hold 7 days)' : 'Continue (no interruption)',
+            restart: (mgmtTier === '2A' && hasDualNonAspirin) ? 'If held: 24h (12h if high thrombotic risk)' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 3. Prasugrel
+      if (meds.prasugrel) {
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Prasugrel (Effient)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Agents held for a stimulator trial stay held until 24h after trial leads are removed.'
+          });
+        } else if (requiresHoldTier) {
+          anyAntithromboticHeld = true;
+          anyP2Y12Held = true;
+          medCards.push({
+            name: 'Prasugrel (Effient)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '7 days prior to procedure',
+            restart: applyTrialRestart(highThrombRisk && !proc.isImplant ? '12 hours post-procedure (high thrombotic risk; normal neuro check)' : '24 hours post-procedure (normal neuro check)'),
+            note: '7-day hold is the lower end of the ASRA range (7–10 d), supported by the RECOVERY trial and AHA/ACC 2024 guideline.'
+          });
+        } else {
+          medCards.push({
+            name: 'Prasugrel (Effient)',
+            action: (mgmtTier === '2A' && hasDualNonAspirin) ? 'CONDITIONAL' : 'CONTINUE',
+            actionClass: (mgmtTier === '2A' && hasDualNonAspirin) ? 'act-cond' : 'act-cont',
+            hold: (mgmtTier === '2A' && hasDualNonAspirin) ? 'Continue ONLY if the other non-aspirin agent is held (otherwise hold 7 days)' : 'Continue (no interruption)',
+            restart: (mgmtTier === '2A' && hasDualNonAspirin) ? 'If held: 24h (12h if high thrombotic risk)' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 4. Ticagrelor
+      if (meds.ticagrelor) {
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Ticagrelor (Brilinta)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Agents held for a stimulator trial stay held until 24h after trial leads are removed.'
+          });
+        } else if (requiresHoldTier) {
+          anyAntithromboticHeld = true;
+          anyP2Y12Held = true;
+          medCards.push({
+            name: 'Ticagrelor (Brilinta)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '5 days prior to procedure',
+            restart: applyTrialRestart(highThrombRisk && !proc.isImplant ? '12 hours post-procedure (high thrombotic risk; normal neuro check)' : '24 hours post-procedure (normal neuro check)'),
+            note: 'Reversible allosteric P2Y12 receptor kinetics (ASRA 5d; CHEST/AHA/ACC allow 3–5d).'
+          });
+        } else {
+          medCards.push({
+            name: 'Ticagrelor (Brilinta)',
+            action: (mgmtTier === '2A' && hasDualNonAspirin) ? 'CONDITIONAL' : 'CONTINUE',
+            actionClass: (mgmtTier === '2A' && hasDualNonAspirin) ? 'act-cond' : 'act-cont',
+            hold: (mgmtTier === '2A' && hasDualNonAspirin) ? 'Continue ONLY if the other non-aspirin agent is held (otherwise hold 5 days)' : 'Continue (no interruption)',
+            restart: (mgmtTier === '2A' && hasDualNonAspirin) ? 'If held: 24h (12h if high thrombotic risk)' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 5. Cilostazol
+      if (meds.cilostazol) {
+        if (mgmtTier === '3B' && !proc.isTrialRemoval) {
+          anyAntithromboticHeld = true;
+          medCards.push({
+            name: 'Cilostazol (Pletal)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '2 days (48 hours) prior to procedure',
+            restart: applyTrialRestart('12 hours post-procedure (normal neuro check)'),
+            note: 'PDE3 inhibitor; held in Tier 3B.'
+          });
+        } else {
+          medCards.push({
+            name: 'Cilostazol (Pletal)',
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: proc.isTrialRemoval ? 'No new hold required' : 'Continue (no interruption)',
+            restart: proc.isTrialRemoval ? 'Resume 24h after trial lead removal if held' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 6. Dipyridamole / Aggrenox
+      if (meds.dipyridamole) {
+        const isAgg = meds.dipyrType === 'aggrenox';
+        const dName = isAgg ? 'Aggrenox (ASA / Dipyridamole ER)' : 'Dipyridamole (Persantine)';
+        if (mgmtTier === '3B' && !proc.isTrialRemoval) {
+          anyAntithromboticHeld = true;
+          medCards.push({
+            name: dName,
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '2 days (48 hours) prior to procedure',
+            restart: applyTrialRestart('12 hours post-procedure (normal neuro check)'),
+            note: isAgg
+              ? 'For Aggrenox post-CVA, substitute Aspirin 81 mg daily during the 48-hour hold.'
+              : 'Held 2 days (48 hours) in Tier 3B.'
+          });
+          if (isAgg) mandatoryChecks.push('Substitute Aspirin 81 mg daily during the 48-hour Aggrenox hold (post-CVA protection).');
+        } else {
+          medCards.push({
+            name: dName,
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: proc.isTrialRemoval ? 'No new hold required' : 'Continue (no interruption)',
+            restart: proc.isTrialRemoval ? 'Resume 24h after trial lead removal if held' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 7. Pentosan (Elmiron)
+      if (meds.elmiron) {
+        if (requiresHoldTier && !proc.isTrialRemoval) {
+          anyAntithromboticHeld = true;
+          medCards.push({
+            name: 'Pentosan Polysulfate (Elmiron)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '5 days prior to procedure',
+            restart: applyTrialRestart('24 hours post-procedure (normal neuro check)'),
+            note: 'Weak heparin-like anticoagulant properties.'
+          });
+        } else {
+          medCards.push({
+            name: 'Pentosan Polysulfate (Elmiron)',
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: proc.isTrialRemoval ? 'No new hold required' : 'Continue (no interruption)',
+            restart: proc.isTrialRemoval ? '24h after trial lead removal if held' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 8. Warfarin
+      if (meds.warfarin) {
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Warfarin (Coumadin, Jantoven)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: 'Evening of trial lead removal (normal neuro check)',
+            note: 'Warfarin held for a stimulator trial may be resumed the evening of trial lead removal.'
+          });
+        } else if (requiresHoldTier) {
+          anyAntithromboticHeld = true;
+          anyAnticoagHeld = true;
+          warfarinHeld = true;
+          const is3B = (mgmtTier === '3B');
+          const inrTarget = is3B ? '≤ 1.2' : '< 1.5';
+          const inrFail = (labInr !== null && !isNaN(labInr)) && (is3B ? labInr > 1.2 : labInr >= 1.5);
+          medCards.push({
+            name: 'Warfarin (Coumadin, Jantoven)',
+            action: inrFail ? 'RESCHEDULE (INR HIGH)' : 'HOLD',
+            actionClass: inrFail ? 'act-defer' : 'act-hold',
+            hold: is3B
+              ? '5 days standard + confirmed day-of INR ≤ 1.2'
+              : '5 days standard, or 3 days (confirmed day-of INR < 1.5 required for either)',
+            restart: applyTrialRestart('Evening of procedure (normal neuro check)', true),
+            note: (inrFail ? `⚠️ Entered INR (${labInr}) EXCEEDS protocol threshold (${inrTarget}) — reschedule and notify prescriber. ` : '') +
+                  (is3B ? 'Day-of INR ≤ 1.2 reflects conservative Tier 3B protocol threshold.' : 'Day-of INR < 1.5 required for Tier 3A / Tier 2 Pathway B.')
+          });
+          mandatoryChecks.push(`Warfarin: Confirm day-of INR ${inrTarget}. If above threshold, reschedule and notify prescriber.`);
+        } else {
+          // Tier 1 or Tier 2 Pathway A
+          const mechExtraspinal = hs.mechValve && mgmtTier === '1' && proc.anatomy === 'extraspinal';
+          const inrRule = mechExtraspinal ? "within patient's documented target range" : '≤ 3.0 within prior 7 days';
+          const inrFail = (!mechExtraspinal && labInr !== null && !isNaN(labInr) && labInr > 3.0);
+          medCards.push({
+            name: 'Warfarin (Coumadin, Jantoven)',
+            action: inrFail ? 'RESCHEDULE (INR > 3.0)' : ((mgmtTier === '2A' && hasDualNonAspirin) ? 'CONDITIONAL' : 'CONTINUE'),
+            actionClass: inrFail ? 'act-defer' : ((mgmtTier === '2A' && hasDualNonAspirin) ? 'act-cond' : 'act-cont'),
+            hold: (mgmtTier === '2A' && hasDualNonAspirin)
+              ? 'Continue ONLY if the other non-aspirin agent is held (otherwise hold 5d or 3d; day-of INR < 1.5 required for either)'
+              : `Continue — require INR ${inrRule}`,
+            restart: 'Not applicable (continued)',
+            note: (inrFail ? `⚠️ Entered INR (${labInr}) exceeds 3.0 — reschedule and notify prescriber. ` : '') +
+                  (mechExtraspinal ? 'Extraspinal Tier 1 procedures may proceed at INR within documented target range for mechanical valve/LVAD.' : `Verify INR ≤ 3.0 within prior 7 days.`)
+          });
+          mandatoryChecks.push(`Warfarin: Verify INR ${inrRule}.`);
+        }
+      }
+
+      // Helper for Xa DOACs (Apixaban, Rivaroxaban, Edoxaban)
+      function evalXaDoac(name, isBid, isVteProph, prophHours) {
+        const lowDoseDisqualified = isVteProph && (crclLt30 || cfWtLe60);
+        const effVteProph = isVteProph && !lowDoseDisqualified;
+
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: name + (isVteProph ? ' (VTE Prophylaxis)' : ' (Treatment / AF)'),
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Agents held for a stimulator trial stay held until 24h after trial leads are removed.'
+          });
+          return;
+        }
+
+        if (requiresHoldTier) {
+          anyAntithromboticHeld = true;
+          anyAnticoagHeld = true;
+          const holdStr = effVteProph ? `${prophHours} hours strictly from last dose` : '72 hours strictly from last dose to needle placement';
+          let restartStr;
+          if (effVteProph) {
+            restartStr = proc.isImplant ? '24 hours post-implant (normal neuro check)' : '6 hours post-injection (normal neuro check)';
+          } else {
+            restartStr = proc.isImplant
+              ? '48 hours post-implant (normal neuro check)'
+              : (highThrombRisk ? '12 hours post-injection (high thrombotic risk; normal neuro check)' : '24 hours post-injection (normal neuro check)');
+          }
+          medCards.push({
+            name: name + (isVteProph ? ' (Low-Dose VTE Prophylaxis)' : ' (Treatment / AF)'),
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: holdStr,
+            restart: applyTrialRestart(restartStr),
+            note: (lowDoseDisqualified ? '⚠️ Low-dose VTE prophylaxis shortened hold requires CrCl > 30 mL/min AND weight > 60 kg; defaulted to full 72-hour hold. ' : '') +
+                  (effVteProph
+                    ? 'Applies strictly to labeled VTE prophylaxis per ASRA 2025. AF patients require full 72-hour hold.'
+                    : '72h reflects ASRA 5-half-life standard (PAUSE/CHEST/ASIPP describe ~2d / 60–68h holds, which may be considered in high thrombotic risk).')
+          });
+          mandatoryChecks.push(`${name}: Count exact hours from last administered dose to needle placement (${effVteProph ? prophHours + 'h' : '72h'}).`);
+        } else if (mgmtTier === '2A') {
+          const timingNote = isBid
+            ? 'Twice-daily DOAC in Tier 2 Pathway A: require ≥ 24 hours from last dose to needle placement.'
+            : (crclLt30 ? 'CrCl < 30 mL/min: omit procedure-day dose entirely.' : 'Once-daily DOAC in Tier 2 Pathway A: take dose AFTER procedure.');
+          medCards.push({
+            name: name + (isVteProph ? ' (VTE Prophylaxis)' : ' (Treatment / AF)'),
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: hasDualNonAspirin
+              ? `Dual non-aspirin rule: if held, hold ${effVteProph ? prophHours + 'h' : '72h'}; if continued, ${isBid ? '≥ 24h from last dose' : 'dose after procedure'}`
+              : (isBid ? '≥ 24 hours from last dose to needle placement' : (crclLt30 ? 'Omit procedure-day dose (CrCl < 30)' : 'Hold morning dose until AFTER procedure')),
+            restart: 'Resume next scheduled dose after procedure (normal neuro check)',
+            note: timingNote
+          });
+        } else {
+          // Tier 1
+          medCards.push({
+            name: name + (isVteProph ? ' (VTE Prophylaxis)' : ' (Treatment / AF)'),
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: crclLt30 ? 'Omit procedure-day dose entirely (CrCl < 30 mL/min)' : 'Hold morning dose until AFTER procedure on procedure day',
+            restart: crclLt30 ? 'Resume next day (normal neuro check)' : 'Take held dose after procedure',
+            note: 'Tier 1 DOAC rule: avoid peak plasma levels during needle placement.'
+          });
+        }
+      }
+
+      if (meds.apixaban) evalXaDoac('Apixaban (Eliquis)', true, meds.apixDose === 'vte_proph', 36);
+      if (meds.rivaroxaban) evalXaDoac('Rivaroxaban (Xarelto)', false, meds.rivaDose === 'vte_proph', 24);
+      if (meds.edoxaban) evalXaDoac('Edoxaban (Savaysa)', false, false, 72);
+
+      // 9. Dabigatran
+      if (meds.dabigatran) {
+        const isVteProph = (meds.dabiDose === 'vte_proph');
+        const isBid = !isVteProph;
+        const lowDoseDisqualified = isVteProph && (crclLt30 || cfWtLe60);
+        const effVteProph = isVteProph && !lowDoseDisqualified;
+
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Dabigatran (Pradaxa)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Agents held for a stimulator trial stay held until 24h after trial leads are removed.'
+          });
+        } else if (requiresHoldTier) {
+          anyAntithromboticHeld = true;
+          anyAnticoagHeld = true;
+          if (crclLt30) {
+            dabigatranDefer = true;
+            medCards.push({
+              name: 'Dabigatran (Pradaxa)',
+              action: 'DEFER / LAB REQUIRED',
+              actionClass: 'act-defer',
+              hold: 'CrCl < 30 mL/min: DEFER unless dabigatran level < 30 ng/mL is confirmed',
+              restart: applyTrialRestart(proc.isImplant ? '48 hours post-implant' : (highThrombRisk ? '12 hours post-injection (high thrombotic risk)' : '24 hours post-injection')),
+              note: '~80% renal clearance. Do not proceed with Tier 3A/3B neuraxial/high-risk procedure at CrCl < 30 without confirmed dabigatran level < 30 ng/mL.'
+            });
+            mandatoryChecks.push('Dabigatran with CrCl < 30 mL/min: Confirm dabigatran plasma level < 30 ng/mL or defer procedure.');
+          } else {
+            let holdStr = effVteProph ? '48 hours strictly from last dose' : (renal === '30to49' ? '120 hours (5 days) strictly from last dose (CrCl 30–49)' : '72 hours strictly from last dose (CrCl ≥ 50)');
+            let restartStr = effVteProph
+              ? (proc.isImplant ? '24 hours post-implant' : '6 hours post-injection')
+              : (proc.isImplant ? '48 hours post-implant' : (highThrombRisk ? '12 hours post-injection (high thrombotic risk)' : '24 hours post-injection'));
+            medCards.push({
+              name: 'Dabigatran (Pradaxa)' + (isVteProph ? ' (VTE Prophylaxis)' : ' (Treatment / AF)'),
+              action: 'HOLD',
+              actionClass: 'act-hold',
+              hold: holdStr,
+              restart: applyTrialRestart(restartStr + ' (normal neuro check)'),
+              note: (lowDoseDisqualified ? '⚠️ Low-dose VTE prophylaxis criteria (CrCl > 30 & weight > 60 kg) not met; defaulted to full hold. ' : '') +
+                    '~80% renal clearance; intervals reflect ASRA (PAUSE/ASIPP: 2d if CrCl ≥ 50, 3–4d if CrCl 30–49).'
+            });
+            mandatoryChecks.push(`Dabigatran: Verify recent CrCl and count exact hold hours (${holdStr}).`);
+          }
+        } else if (mgmtTier === '2A') {
+          medCards.push({
+            name: 'Dabigatran (Pradaxa)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: isBid ? '≥ 24 hours from last dose to needle placement' : (crclLt30 ? 'Omit procedure-day dose (CrCl < 30)' : 'Take dose AFTER procedure'),
+            restart: 'Resume next scheduled dose after procedure (normal neuro check)',
+            note: isBid ? 'Twice-daily DOAC in Tier 2 Pathway A requires ≥ 24 hours from last dose.' : 'Once-daily VTE prophylaxis dosing: take after procedure.'
+          });
+        } else {
+          medCards.push({
+            name: 'Dabigatran (Pradaxa)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: crclLt30 ? 'Omit procedure-day dose entirely (CrCl < 30 mL/min)' : 'Hold morning dose until AFTER procedure on procedure day',
+            restart: crclLt30 ? 'Resume next day (normal neuro check)' : 'Take held dose after procedure',
+            note: 'Tier 1 DOAC timing rule (~80% renal clearance).'
+          });
+        }
+      }
+
+      // 10. LMWH (Applies to ALL Tiers including Tier 1!)
+      if (meds.lmwh) {
+        const isTx = (meds.lmwhDose === 'tx');
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: `LMWH — ${isTx ? 'Therapeutic' : 'Prophylactic'} (Enoxaparin)`,
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Agents held for a stimulator trial stay held until 24h after trial leads are removed.'
+          });
+        } else {
+          anyAntithromboticHeld = true;
+          anyAnticoagHeld = true;
+          const holdHours = isTx ? (crclLt30 ? 48 : 24) : (crclLt30 ? 24 : 12);
+          const restartStr = isTx
+            ? (proc.isImplant ? '48 hours post-implant (normal neuro check)' : '24 hours post-injection (normal neuro check)')
+            : '12 hours post-procedure (normal neuro check)';
+          medCards.push({
+            name: `LMWH — ${isTx ? 'Therapeutic' : 'Prophylactic'} (Enoxaparin)`,
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: `${holdHours} hours prior to procedure${crclLt30 ? ' (doubled for CrCl < 30 mL/min)' : ''}`,
+            restart: applyTrialRestart(restartStr),
+            note: 'Standard LMWH holds apply across ALL risk tiers (including Tier 1).'
+          });
+        }
+      }
+
+      // 11. Unfractionated Heparin (UFH)
+      if (meds.ufh) {
+        if (proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Unfractionated Heparin (UFH)',
+            action: 'CONDITIONAL',
+            actionClass: 'act-cond',
+            hold: 'No new hold required (remains held from trial placement)',
+            restart: '24 hours after trial lead removal (normal neuro check)',
+            note: 'Trial lead removal rule applies.'
+          });
+        } else {
+          anyAntithromboticHeld = true;
+          anyAnticoagHeld = true;
+          let holdStr = '6 hours prior to procedure';
+          let needAptt = false;
+          if (mgmtTier === '1') {
+            holdStr = '6 hours prior to procedure (Tier 1 IV or SC UFH)';
+          } else {
+            if (meds.ufhRegimen === 'iv') { holdStr = '6 hours + confirmed normal aPTT'; needAptt = true; }
+            else if (meds.ufhRegimen === 'sc_low') { holdStr = '6 hours (SC ≤ 5,000 U BID/TID)'; }
+            else if (meds.ufhRegimen === 'sc_mid') { holdStr = '12 hours + confirmed normal aPTT (SC 7,500–10,000 U BID)'; needAptt = true; }
+            else { holdStr = '24 hours + confirmed normal aPTT (SC > 10,000 U/dose or > 20,000 U/day)'; needAptt = true; }
+          }
+          const restartStr = mgmtTier === '1'
+            ? '2 hours post-procedure'
+            : (proc.isImplant ? '24 hours post-implant (normal neuro check)' : '8 hours post-injection (normal neuro check)');
+          medCards.push({
+            name: 'Unfractionated Heparin (UFH)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: holdStr,
+            restart: applyTrialRestart(restartStr),
+            note: 'Standard heparin holds apply across all tiers.' + (meds.ufhOver4Days ? ' Patient on UFH > 4 days: MUST verify platelet count to screen for HIT.' : '')
+          });
+          if (needAptt) mandatoryChecks.push('UFH: Confirm normal aPTT prior to needle placement.');
+          if (meds.ufhOver4Days) mandatoryChecks.push('UFH > 4 days: Verify platelet count to screen for Heparin-Induced Thrombocytopenia (HIT).');
+        }
+      }
+
+      // 12. COX-2 Inhibitors
+      if (meds.cox2) {
+        medCards.push({
+          name: 'COX-2 Inhibitor (Celecoxib / Meloxicam ≤ 7.5 mg)',
+          action: 'CONTINUE',
+          actionClass: 'act-cont',
+          hold: 'Continue (no interruption)',
+          restart: 'Not applicable',
+          note: 'Spares platelet COX-1 thromboxane A2 synthesis. (Note: Meloxicam 15 mg loses COX-2 selectivity and is managed as non-selective.)'
+        });
+      }
+
+      // 13. Non-Selective NSAIDs
+      if (meds.nsaid) {
+        if (mgmtTier === '3B' && !proc.isTrialRemoval) {
+          medCards.push({
+            name: `Non-Selective NSAID (${meds.nsaidLabel})`,
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: `${meds.nsaidDays} day${meds.nsaidDays === '1' ? '' : 's'} prior to procedure`,
+            restart: applyTrialRestart('24 hours post-procedure (normal neuro check)'),
+            note: 'Based on 5 elimination half-lives (ASRA). ASIPP permits continuation; this protocol holds at Tier 3B.'
+          });
+        } else {
+          medCards.push({
+            name: `Non-Selective NSAID (${meds.nsaidLabel})`,
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: proc.isTrialRemoval ? 'No new hold required' : 'Continue (no interruption)',
+            restart: proc.isTrialRemoval ? '24h after trial lead removal if held' : 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 14. Supplements
+      if (meds.supplements) {
+        if (mgmtTier === '3B' && !proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Supplements (Fish Oil, Vit E > 400 IU, Garlic, Ginkgo)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '6 days prior to procedure',
+            restart: applyTrialRestart('24 hours post-procedure (normal neuro check)'),
+            note: proc.isImplant ? 'Enforce strictly for Tier 3B implants.' : 'Held 6 days in Tier 3B.'
+          });
+        } else {
+          medCards.push({
+            name: 'Supplements (Fish Oil, Vit E > 400 IU, Garlic, Ginkgo)',
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: 'Continue (no interruption)',
+            restart: 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 15. Cannabis
+      if (meds.cannabis) {
+        if (mgmtTier === '3B' && !proc.isTrialRemoval) {
+          medCards.push({
+            name: 'Cannabis (THC / CBD)',
+            action: 'HOLD',
+            actionClass: 'act-hold',
+            hold: '5 days prior to procedure',
+            restart: applyTrialRestart('24 hours post-procedure (normal neuro check)'),
+            note: proc.isImplant ? 'Enforce strictly for Tier 3B implants.' : 'Held 5 days in Tier 3B.'
+          });
+        } else {
+          medCards.push({
+            name: 'Cannabis (THC / CBD)',
+            action: 'CONTINUE',
+            actionClass: 'act-cont',
+            hold: 'Continue (no interruption)',
+            restart: 'Not applicable',
+            note: `Continued in ${tierLabel(effTier, tier2Pathway)}.`
+          });
+        }
+      }
+
+      // 16. SSRIs / SNRIs
+      if (meds.ssri) {
+        medCards.push({
+          name: 'SSRI / SNRI',
+          action: 'CONTINUE',
+          actionClass: 'act-cont',
+          hold: 'Continue (no interruption)',
+          restart: 'Not applicable',
+          note: ssriCofactor
+            ? 'Active bleeding co-factor when paired with NSAID/antiplatelet (triggered 1-tier risk upgrade).'
+            : 'Continue. Recorded as a bleeding co-factor only when paired with NSAIDs or antiplatelets.'
+        });
+      }
+
+      // =====================================================================
+      // 6. EVALUATE HARD-STOP THROMBOTIC ALERTS (PROCEDURE-SPECIFIC)
+      // =====================================================================
+      const hardStopAlerts = [];
+      const thromboticAdvisory = [];
+
+      if (hs.des) {
+        const msg = 'Drug-Eluting Stent (DES) within 6 months (elective PCI) or 12 months (ACS, left main coronary artery disease, or complex anatomy) — AHA/ACC 2024; left main disease is a protocol safety rule.';
+        if (anyP2Y12Held || asaHeld) hardStopAlerts.push(`DEFER ELECTIVE PROCEDURE — DO NOT HOLD ANTIPLATELET: ${msg}`);
+        else thromboticAdvisory.push(`Active DES window (${msg}). No antiplatelet interruption is required for this plan; confirm cardiac stability.`);
+      }
+      if (hs.bms) {
+        const msg = 'Bare-Metal Stent (BMS) within 30 days — AHA/ACC 2024.';
+        if (anyP2Y12Held || asaHeld) hardStopAlerts.push(`DEFER ELECTIVE PROCEDURE — DO NOT HOLD ANTIPLATELET: ${msg}`);
+        else thromboticAdvisory.push(`Active BMS window (${msg}). No antiplatelet interruption is required for this plan; confirm cardiac stability.`);
+      }
+      if (hs.acs) {
+        const msg = 'ACS without stent within 3 months (ASIPP 2024 Table 13) or balloon angioplasty within 14 days (AHA/ACC 2024).';
+        if (anyAntithromboticHeld) hardStopAlerts.push(`DEFER ELECTIVE PROCEDURE — DO NOT HOLD: ${msg}`);
+        else thromboticAdvisory.push(`Active ACS window (${msg}). Proceed only without antithrombotic interruption and with medical stability confirmed.`);
+      }
+      if (hs.stentThromb) {
+        const msg = 'Prior Stent Thrombosis: No P2Y12 interruption permitted without explicit written Cardiology agreement (protocol safety rule).';
+        if (anyP2Y12Held) hardStopAlerts.push(`STOP — CARDIOLOGY WRITTEN CLEARANCE REQUIRED: ${msg}`);
+        else thromboticAdvisory.push(msg);
+      }
+      if (hs.vteStroke) {
+        const msg = 'VTE or Stroke/TIA within 3 months — CHEST 2022 / ASIPP 2024.';
+        if (anyAnticoagHeld || anyP2Y12Held || anyAntithromboticHeld) hardStopAlerts.push(`DEFER ELECTIVE PROCEDURE — DO NOT HOLD: ${msg}`);
+        else thromboticAdvisory.push(`Recent VTE or Stroke/TIA (< 3 months). Proceed only because no antithrombotic hold is required.`);
+      }
+      if (hs.mechValve) {
+        if (requiresHoldTier) {
+          hardStopAlerts.push('Mechanical Heart Valve, LVAD, or Prior Thromboembolism During Interruption: NO practice-level hold permitted. Requires treating cardiologist or hematologist. Consider converting to an extraspinal Tier 1 or spinal Tier 1 / Tier 2 Pathway A option without interruption.');
+        } else if (mgmtTier === '1' && proc.anatomy === 'extraspinal') {
+          thromboticAdvisory.push('Mechanical Valve / LVAD / Prior TE: Extraspinal Tier 1 procedure may proceed without interruption at an INR within the patient’s documented target range.');
+        } else {
+          thromboticAdvisory.push('Mechanical Valve / LVAD / Prior TE: Spinal Tier 1 / Tier 2 Pathway A procedure may proceed without interruption ONLY if INR ≤ 3.0 within prior 7 days.');
+        }
+      }
+      if (hs.bridge) {
+        if (requiresHoldTier && meds.warfarin) {
+          hardStopAlerts.push('No Routine Heparin Bridging (BRIDGE, PAUSE): Treating specialist requires bridging for a Warfarin hold — DEFER this Tier 3 procedure or convert to a Tier 1 or Tier 2 (Pathway A) option with Warfarin continued.');
+        } else {
+          thromboticAdvisory.push('Bridging Rule (BRIDGE, PAUSE): Avoid routine heparin bridging; if Warfarin is continued under Tier 1 or Tier 2 Pathway A, bridging is unnecessary.');
+        }
+      }
+
+      // General checks
+      if (cfPlt) mandatoryChecks.push(`Thrombocytopenia (${labPlt ? labPlt + ' × 10⁹/L' : '< 100 × 10⁹/L'}): Verify recent CBC/platelet count and hematologic stability.`);
+      if (cfAge) mandatoryChecks.push('Advanced age recorded (does not independently mandate a tier upgrade).');
+      if (proc.isStimTrial && anyAntithromboticHeld) {
+        mandatoryChecks.push('Stimulator Trial Rule: All held agents remain held until 24 hours after trial leads are removed (Warfarin: evening of removal).');
+      }
+      if (dualNonAspirinNote) mandatoryChecks.push(dualNonAspirinNote);
+
+      // =====================================================================
+      // 7. BUILD CLINICAL CHART NOTE
+      // =====================================================================
+      const noteLines = [];
+      noteLines.push(`PERIPROCEDURAL ANTITHROMBOTIC ASSESSMENT (Hassassian–Patel 2026 Protocol)`);
+      noteLines.push(`Procedure: ${proc.name}`);
+      noteLines.push(`Risk Stratification: Baseline Tier ${proc.baseTier} → Effective ${tierLabel(effTier, tier2Pathway)}`);
+      if (upgradeReasons.length > 0) {
+        noteLines.push(`Tier Modifiers: ${upgradeReasons.join(' | ')}`);
+      }
+      if (hardStopAlerts.length > 0) {
+        noteLines.push(`\n*** CLINICAL HARD-STOP / DEFERRAL ALERT ***`);
+        hardStopAlerts.forEach(a => noteLines.push(`- ${a}`));
+      }
+      noteLines.push(`\nMedication Plan:`);
+      if (medCards.length === 0) {
+        noteLines.push(`- No antithrombotic agents, NSAIDs, or supplements selected.`);
+      } else {
+        medCards.forEach(c => {
+          noteLines.push(`- ${c.name}: ${c.action} | Pre-op: ${c.hold} | Restart: ${c.restart}`);
+        });
+      }
+      if (mandatoryChecks.length > 0) {
+        noteLines.push(`\nPre-Procedure Checks & Governance:`);
+        mandatoryChecks.forEach(ch => noteLines.push(`- ${ch}`));
+      }
+      if (thromboticAdvisory.length > 0) {
+        noteLines.push(`\nThrombotic Window Advisories:`);
+        thromboticAdvisory.forEach(ad => noteLines.push(`- ${ad}`));
+      }
+      noteLines.push(`\nPost-Procedure: Confirm normal neurologic examination prior to antithrombotic resumption.`);
+
+      // =====================================================================
+      // 8. RENDER OUTPUT HTML
+      // =====================================================================
+      let html = '';
+
+      // Hard-Stop Banner (highest priority)
+      if (hardStopAlerts.length > 0) {
+        html += `
+          <div class="hard-stop-banner">
+            <h3>🛑 ABSOLUTE THROMBOTIC HARD-STOP — DO NOT HOLD / DEFER ELECTIVE PROCEDURE</h3>
+            <ul>${hardStopAlerts.map(a => `<li>${a}</li>`).join('')}</ul>
+          </div>`;
+      }
+
+      // Status Banner
+      const bannerClass = mgmtTier === '1' ? 'tier-1' : mgmtTier === '2A' ? 'tier-2A' : mgmtTier === '3A' ? 'tier-3A' : 'tier-3B';
+      const upgraded = (effTier !== proc.baseTier) || (proc.baseTier === '2' && tier2Pathway === 'B');
+      html += `
+        <div class="status-banner ${bannerClass}">
+          <div class="tier-flow">
+            <span class="badge ${tierBadgeClass(proc.baseTier, 'A')}">Baseline: Tier ${proc.baseTier}</span>
+            ${upgraded ? `<span class="tier-arrow">➔</span><span class="badge ${tierBadgeClass(effTier, tier2Pathway)}">Effective: ${tierLabel(effTier, tier2Pathway)}</span>` : `<span class="badge ${tierBadgeClass(effTier, tier2Pathway)}">Active: ${tierLabel(effTier, tier2Pathway)}</span>`}
+            ${proc.isImplant ? `<span class="badge b-blue">Permanent Implant</span>` : ''}
+            ${proc.isStimTrial ? `<span class="badge b-gold">Stimulator Trial</span>` : ''}
+            ${proc.isTrialRemoval ? `<span class="badge b-green">Trial Lead Removal</span>` : ''}
+          </div>
+          <div style="font-size:15px; font-weight:800; color:var(--blue-dark); margin-bottom:4px;">${proc.name}</div>
+          <div style="font-size:12.6px; color:var(--text-muted);">${proc.note}</div>
+          ${upgradeReasons.length > 0 ? `<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border-subtle); font-size:12.6px; color:var(--orange-dark);"><strong>Active Tier Modifiers:</strong><ul style="padding-left:18px; margin-top:3px;">${upgradeReasons.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul></div>` : ''}
+        </div>`;
+
+      // Dual Non-Aspirin Caution Banner (if applicable)
+      if (dualNonAspirinNote) {
+        html += `<div class="caution-banner"><strong>⚖️ Dual Non-Aspirin Therapy Rule:</strong> ${dualNonAspirinNote}</div>`;
+      }
+
+      // Thrombotic Advisories (when procedure continues without holding)
+      if (thromboticAdvisory.length > 0) {
+        html += `<div class="info-banner"><strong>🛡️ Thrombotic Window Note (No Interruption Required):</strong><ul style="padding-left:18px; margin-top:4px;">${thromboticAdvisory.map(a => `<li>${a}</li>`).join('')}</ul></div>`;
+      }
+
+      // Medication Action Cards
+      html += `
+        <div class="panel-card">
+          <div class="card-header">
+            <h2>Medication-by-Medication Action Plan</h2>
+            <span class="badge ${anyAntithromboticHeld ? 'b-red' : 'b-green'}">${medCards.length === 0 ? 'No Agents Selected' : (anyAntithromboticHeld ? 'Hold(s) Required' : 'Continue / Timing Only')}</span>
+          </div>
+          <div class="card-body">`;
+
+      if (medCards.length === 0) {
+        html += `<div class="empty-state" style="padding:20px 10px;">Select one or more medications, NSAIDs, or supplements on the left to generate exact pharmacokinetic hold and restart intervals for <strong>${proc.name}</strong>.</div>`;
+      } else {
+        html += `<div class="med-action-list">`;
+        medCards.forEach(c => {
+          const actBadge = c.actionClass === 'act-hold' ? 'b-red' : c.actionClass === 'act-defer' ? 'b-red' : c.actionClass === 'act-cond' ? 'b-gold' : 'b-green';
+          html += `
+            <div class="med-card ${c.actionClass}">
+              <div class="med-card-top">
+                <span class="med-card-name">${c.name}</span>
+                <span class="badge ${actBadge}">${c.action}</span>
+              </div>
+              <div class="med-card-grid">
+                <div>
+                  <div class="med-metric-label">Pre-Procedure Hold / Timing</div>
+                  <div class="med-metric-val">${c.hold}</div>
+                </div>
+                <div>
+                  <div class="med-metric-label">Post-Procedure Restart</div>
+                  <div class="med-metric-val">${c.restart}</div>
+                </div>
+              </div>
+              <div class="med-card-note">${c.note}</div>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div></div>`;
+
+      // Mandatory Checks Card
+      if (mandatoryChecks.length > 0) {
+        html += `
+          <div class="panel-card">
+            <div class="card-header">
+              <h2>Mandatory Pre-Op Labs &amp; Operational Checks</h2>
+              <span class="badge b-gold">${mandatoryChecks.length} Item(s)</span>
+            </div>
+            <div class="card-body">
+              <ul class="checklist-ul">${mandatoryChecks.map(m => `<li>${m}</li>`).join('')}</ul>
+            </div>
+          </div>`;
+      }
+
+      // Copyable Clinical Summary Card
+      html += `
+        <div class="panel-card">
+          <div class="card-header">
+            <h2>Chart-Ready Clinical Summary</h2>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyChartNote()">📋 Copy Chart Note</button>
+              <span id="copyToast" class="copy-toast">Copied!</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="chartNoteBox" class="note-box"></div>
+          </div>
+        </div>`;
+
+      out.innerHTML = html;
+      document.getElementById('chartNoteBox').textContent = noteLines.join('\n');
+    }
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showCopyToast();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyChartNote() {
+      const txt = document.getElementById('chartNoteBox').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(showCopyToast).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function showCopyToast() {
+      const t = document.getElementById('copyToast');
+      if (!t) return;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    // =========================================================================
+    // 4. COLLAPSIBLE REFERENCE SEARCH & HIGHLIGHT (Scoped to #refContent)
+    // =========================================================================
+    function clearRefHighlights() {
+      const root = document.getElementById('refContent');
       const marks = root.querySelectorAll('mark.hl');
       marks.forEach(m => {
         const parent = m.parentNode;
@@ -666,8 +2670,8 @@
       });
     }
 
-    function highlightText(query) {
-      const root = document.getElementById('exportContent');
+    function highlightRefText(query) {
+      const root = document.getElementById('refContent');
       const q = query.toLowerCase();
       if (!q) return;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -695,63 +2699,21 @@
       });
     }
 
-    function filterTables() {
-      const q = document.getElementById('searchBox').value.toLowerCase();
-      clearHighlights();
-      ['table1', 'table2'].forEach(id => {
+    function filterRefTables() {
+      const q = document.getElementById('refSearchBox').value.toLowerCase();
+      clearRefHighlights();
+      ['refTable1', 'refTable2'].forEach(id => {
         const rows = document.getElementById(id).getElementsByTagName('tr');
         for (let i = 1; i < rows.length; i++) {
           rows[i].style.display = rows[i].innerText.toLowerCase().includes(q) ? '' : 'none';
         }
       });
-      highlightText(q.trim());
+      highlightRefText(q.trim());
     }
 
-    function exportToWord() {
-      const styles = document.querySelector('style').innerHTML;
-      const content = document.getElementById('exportContent').innerHTML;
-      const wordHTML = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' 
-              xmlns:w='urn:schemas-microsoft-com:office:word' 
-              xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset='utf-8'>
-          <title>Periprocedural Antithrombotic Protocol</title>
-          <!--[if gte mso 9]>
-          <xml>
-            <w:WordDocument>
-              <w:View>Print</w:View>
-              <w:Zoom>100</w:Zoom>
-              <w:DoNotOptimizeForBrowser/>
-            </w:WordDocument>
-          </xml>
-          <![endif]-->
-          <style>
-            @page WordSection1 {
-              size: 8.5in 11.0in;
-              margin: 0.5in 0.5in 0.5in 0.5in;
-            }
-            div.WordSection1 { page: WordSection1; }
-            ${styles}
-          </style>
-        </head>
-        <body>
-          <div class="WordSection1">
-            ${content}
-          </div>
-        </body>
-        </html>`;
-
-      const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Antithrombotic_Protocol_Quick_Reference.doc';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }
+    // Initialize on load
+    populateProcedures('');
   </script>
+
 
 </body></html>
